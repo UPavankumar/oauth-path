@@ -1,0 +1,103 @@
+{
+ "name": "Zendesk",
+ "category": "Customer support",
+ "website": "https://developer.zendesk.com",
+ "summary": "Zendesk provides OAuth 2.0 flows for authenticating API requests in web and mobile apps. Documentation covers authorization code flow, PKCE, token management, and refresh handling.",
+ "oauth_supported": "yes",
+ "difficulty": 2,
+ "difficulty_reason": "OAuth client creation is self‑serve in the Zendesk admin console; no public app review is mentioned.",
+ "time": {
+  "setup": "minutes to hours",
+  "approval_wait": "Not stated in sources",
+  "basis": "Source 1"
+ },
+ "requirements": [
+  "Zendesk Support account (Suite plan or trial)",
+  "admin or agent permissions to access OAuth settings"
+ ],
+ "steps": [
+  {
+   "title": "Log into Zendesk admin",
+   "detail": "Developer must sign in to their Zendesk Support account with admin rights.",
+   "who": "human"
+  },
+  {
+   "title": "Navigate to OAuth client settings",
+   "detail": "In the admin console, locate the OAuth client (or \"OAuth Clients\") section. Exact menu path not specified in sources.",
+   "who": "human"
+  },
+  {
+   "title": "Create a new OAuth client",
+   "detail": "Provide a name, description, and the redirect URI(s) where Zendesk will send the authorization code. Scope selection not detailed in sources.",
+   "who": "human"
+  },
+  {
+   "title": "Record client ID and secret",
+   "detail": "After creation, copy the client ID and client secret for use in the integration configuration.",
+   "who": "human"
+  },
+  {
+   "title": "Configure redirect URI in the agent",
+   "detail": "Agent prepares the redirect URI endpoint to receive the authorization code and exchange it for tokens.",
+   "who": "agent"
+  },
+  {
+   "title": "Implement authorization code flow (or PKCE)",
+   "detail": "Follow Zendesk’s OAuth guide to build the auth request, handle the callback, and exchange the code for access/refresh tokens.",
+   "who": "agent"
+  },
+  {
+   "title": "Store and manage tokens",
+   "detail": "Use Zendesk’s token management APIs to list, refresh, or revoke tokens as needed.",
+   "who": "agent"
+  }
+ ],
+ "gotchas": [
+  "PKCE is recommended for browser and mobile apps (Source 1).",
+  "Token scopes and exact endpoint URLs are not listed in the provided sources, so developers must consult the full docs.",
+  "Legacy custom objects are being deprecated (Source 2) – ensure your integration uses current APIs."
+ ],
+ "agent_can": [
+  "prepare redirect URI",
+  "draft OAuth request URLs",
+  "exchange authorization code for tokens",
+  "refresh and revoke tokens",
+  "list token metadata"
+ ],
+ "human_must": [
+  "create Zendesk account or trial",
+  "access admin console to register OAuth client",
+  "enter redirect URIs and obtain client secret"
+ ],
+ "if_blocked": [
+  "Contact Zendesk support if OAuth client creation is unavailable or requires additional verification."
+ ],
+ "sources": [
+  {
+   "title": "Authentication | Zendesk Developer Docs",
+   "url": "https://developer.zendesk.com/documentation/authentication/"
+  },
+  {
+   "title": "Getting started with legacy custom objects",
+   "url": "https://developer.zendesk.com/documentation/custom-data/custom-objects/getting-started-with-custom-objects/"
+  },
+  {
+   "title": "Getting started with profiles",
+   "url": "https://developer.zendesk.com/documentation/ticketing/profiles/getting-started-with-profiles/"
+  }
+ ],
+ "confidence": "medium",
+ "unknowns": [
+  "Exact admin UI navigation steps for creating an OAuth client",
+  "Specific scope names required for typical integrations",
+  "Any review or approval time for OAuth client creation"
+ ],
+ "slug": "zendesk",
+ "live": false,
+ "verified": {
+  "date": "2026-12-06",
+  "method": "Drafted by openai/gpt-oss-120b (Groq) on 2026-12-06 from 3 provider pages fetched that day. Not hand-reviewed and setup was not attempted. Anything the pages did not state is marked uncertain.",
+  "confidence": "medium"
+ },
+ "generated": true
+}

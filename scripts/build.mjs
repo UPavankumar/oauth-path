@@ -1,11 +1,11 @@
 // Validates guides and writes public/guides.json (single file the UI loads).
 import fs from 'node:fs';
 import path from 'node:path';
-const dir = path.resolve('data/guides');
-const files = fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort();
+const dirs = ['data/guides', 'data/generated'].map(d => path.resolve(d)).filter(d => fs.existsSync(d));
+const files = dirs.flatMap(d => fs.readdirSync(d).filter(f => f.endsWith('.json')).sort().map(f => path.join(d, f)));
 const guides = [];
 for (const f of files) {
-  const g = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+  const g = JSON.parse(fs.readFileSync(f, 'utf8'));
   for (const g1 of Array.isArray(g) ? g : [g]) guides.push(g1);
 }
 const req = ['slug','name','category','difficulty','summary','time','requirements','steps','gotchas','agent_can','human_must','sources','verified'];

@@ -1,0 +1,975 @@
+[
+ {
+  "slug": "shopify",
+  "name": "Shopify",
+  "category": "Commerce",
+  "website": "https://shopify.dev/",
+  "difficulty": 3,
+  "difficulty_reason": "Self-serve partner app, but some access scopes and protected customer data need Shopify approval.",
+  "time": {
+   "setup": "About 2 hours",
+   "approval_wait": "Not stated for scope approvals",
+   "basis": "Shopify authentication and authorization docs"
+  },
+  "summary": "Build with the authorization code grant: the merchant is sent to Shopify to approve access, then back to your app with a code you exchange for a token. A few scopes are granted per app by Shopify, and public apps need a separate approval for protected customer data.",
+  "requirements": [
+   "Shopify Partner account and app",
+   "Redirect URL for the authorization code grant",
+   "The access scopes your API calls need"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the app in the Partner Dashboard",
+    "detail": "Get the API key and secret."
+   },
+   {
+    "who": "agent",
+    "title": "Implement the code grant",
+    "detail": "Redirect the merchant to Shopify, then exchange the code for an access token."
+   },
+   {
+    "who": "human",
+    "title": "Request protected customer data approval",
+    "detail": "Public apps need this separate approval; custom apps have it automatically."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Some access scopes are granted to individual apps rather than every app that declares them (Shopify docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Shopify Partner account",
+   "Request the protected customer data approval"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "App Store listing review steps and timing were not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Authentication and authorization",
+    "url": "https://shopify.dev/docs/apps/build/authentication-authorization"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "meta",
+  "name": "Meta (Facebook, Instagram)",
+  "category": "Social",
+  "website": "https://developers.facebook.com/",
+  "difficulty": 3,
+  "difficulty_reason": "Self-serve app, but detailed account permissions need App Review before the public can grant them.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated on the overview page",
+   "basis": "Facebook Login overview"
+  },
+  "summary": "Create an app in the developer dashboard and add Facebook Login. Anyone listed in the Roles section can grant any valid permission while you build; the wider public can only grant approved permissions after App Review.",
+  "requirements": [
+   "Meta developer account and app",
+   "Redirect URI for the login flow",
+   "The permissions your app needs"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the app and add Facebook Login",
+    "detail": "Done in the developer dashboard."
+   },
+   {
+    "who": "agent",
+    "title": "Build the login and token exchange",
+    "detail": "People in app Roles can grant any permission during development."
+   },
+   {
+    "who": "human",
+    "title": "Submit for App Review",
+    "detail": "Meta's review team uses your app and gives feedback against the Platform Terms."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "During development, anyone in the Roles section of the dashboard can grant any valid permission without Facebook approval (Meta docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Meta developer account",
+   "Submit and answer App Review"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Standard versus advanced access details and review timing were not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Facebook Login overview",
+    "url": "https://developers.facebook.com/docs/facebook-login/overview"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "paypal",
+  "name": "PayPal",
+  "category": "Payments",
+  "website": "https://developer.paypal.com/",
+  "difficulty": 3,
+  "difficulty_reason": "Sandbox works on save; going live requires PayPal review of every scope.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Typically a few weeks (PayPal docs)",
+   "basis": "Log in with PayPal integration docs"
+  },
+  "summary": "Enable Log in with PayPal in the Developer Dashboard. Sandbox is enabled as soon as you save; for a live app, saving automatically submits it for review, and PayPal states the review typically takes a few weeks.",
+  "requirements": [
+   "PayPal developer account and app",
+   "Return URL for the login flow",
+   "The scopes you will request"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the app in the Developer Dashboard",
+    "detail": "Get the client ID and secret."
+   },
+   {
+    "who": "agent",
+    "title": "Wire the login and token exchange",
+    "detail": "Use the tokenservice endpoint, then call user info with the access token."
+   },
+   {
+    "who": "human",
+    "title": "Save the live configuration",
+    "detail": "Saving submits the app for review automatically."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "All scopes require PayPal approval before a live app can use them (PayPal docs).",
+   "Sandbox needs no review: Log in with PayPal is enabled once you save the app configuration."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the PayPal developer account",
+   "Submit and wait out the review"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "Integrate Log in with PayPal",
+    "url": "https://developer.paypal.com/docs/log-in-with-paypal/integrate/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "box",
+  "name": "Box",
+  "category": "Storage",
+  "website": "https://developer.box.com/",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve app in the developer console.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Box OAuth 2.0 setup guide"
+  },
+  "summary": "Create an application in the developer console with the OAuth 2.0 user flow. Before redirecting the user, Box verifies the redirect_uri against the one registered on the app.",
+  "requirements": [
+   "Box developer account and application",
+   "Registered redirect URI",
+   "Client ID and secret"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the application",
+    "detail": "Choose the OAuth 2.0 flow in the developer console."
+   },
+   {
+    "who": "agent",
+    "title": "Build the authorize and token exchange",
+    "detail": "The redirect_uri must match the registered value or Box rejects the request."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Box verifies the redirect_uri parameter against the registered URI before sending the user to authenticate (Box docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Box account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Enterprise admin approval for apps, and any review for public distribution, were not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "OAuth 2.0 setup",
+    "url": "https://developer.box.com/guides/authentication/oauth2/oauth2-setup/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "reddit",
+  "name": "Reddit",
+  "category": "Social",
+  "website": "https://www.reddit.com/prefs/apps",
+  "difficulty": 1,
+  "difficulty_reason": "Self-serve app registration, no review described.",
+  "time": {
+   "setup": "About 30 minutes",
+   "approval_wait": "None stated",
+   "basis": "Reddit OAuth2 wiki"
+  },
+  "summary": "Register an app to get a client ID and secret. Web apps need a redirect URI on a server you control. Access tokens expire after 1 hour; ask for permanent duration to also get a refresh token.",
+  "requirements": [
+   "Reddit account",
+   "Registered app with a redirect URI",
+   "Client ID and secret"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the app",
+    "detail": "Give it a reasonable name and description."
+   },
+   {
+    "who": "agent",
+    "title": "Build the authorize URL",
+    "detail": "Send a random state value and verify it on return; the redirect_uri must match the registered one."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "All bearer tokens expire after 1 hour; permanent duration adds a refresh token (Reddit wiki).",
+   "The registered redirect_uri must match exactly or authorization fails."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Reddit account"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "OAuth2 wiki",
+    "url": "https://github.com/reddit-archive/reddit/wiki/OAuth2"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "basecamp",
+  "name": "Basecamp",
+  "category": "Project management",
+  "website": "https://launchpad.37signals.com/integrations",
+  "difficulty": 1,
+  "difficulty_reason": "Self-serve app registration at 37signals Launchpad.",
+  "time": {
+   "setup": "About 30 minutes",
+   "approval_wait": "None stated",
+   "basis": "Basecamp API authentication guide"
+  },
+  "summary": "Register at launchpad.37signals.com/integrations to get a client ID and secret with a redirect URI. Basecamp authenticates the user, asks for consent, and redirects back with a time-limited verification code to trade for a token.",
+  "requirements": [
+   "Basecamp account",
+   "Launchpad app registration",
+   "Redirect URI"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the app at Launchpad",
+    "detail": "Get the client_id and client_secret."
+   },
+   {
+    "who": "agent",
+    "title": "Run the web_server flow",
+    "detail": "Send the user to launchpad.37signals.com/authorization/new and trade the returned code for a token."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "The verification code returned to your redirect is time-limited (Basecamp docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Basecamp account"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "API authentication",
+    "url": "https://github.com/basecamp/api/blob/master/sections/authentication.md"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "todoist",
+  "name": "Todoist",
+  "category": "Productivity",
+  "website": "https://developer.todoist.com/",
+  "difficulty": 2,
+  "difficulty_reason": "Clients are registered through an open API endpoint, rate limited per caller.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Todoist developer guides"
+  },
+  "summary": "Register an OAuth client by POSTing JSON to https://api.todoist.com/oauth/register, no authentication needed but rate limited per caller. Redirect URIs: up to 10, each 512 characters or less, HTTPS required with localhost allowed for testing.",
+  "requirements": [
+   "Redirect URIs (HTTPS; localhost allowed for testing)",
+   "Registered client ID and secret",
+   "Scopes such as data:read_write"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "agent",
+    "title": "Register the client",
+    "detail": "POST the app description JSON to the registration endpoint."
+   },
+   {
+    "who": "agent",
+    "title": "Build the authorize and token exchange",
+    "detail": "Use the returned client credentials with one of the registered redirect URIs."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Registration is rate limited per caller: too many requests in a short period fail and must be retried later (Todoist docs).",
+   "Redirect URIs must be HTTPS; localhost is allowed for testing."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Todoist account used to test"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "Developer guides",
+    "url": "https://developer.todoist.com/guides/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "stackoverflow",
+  "name": "Stack Overflow",
+  "category": "Developer tools",
+  "website": "https://api.stackexchange.com/",
+  "difficulty": 1,
+  "difficulty_reason": "Self-serve app registration, no review described.",
+  "time": {
+   "setup": "About 30 minutes",
+   "approval_wait": "None stated",
+   "basis": "Stack Exchange API authentication docs"
+  },
+  "summary": "Register an app on Stack Apps to get a client ID, secret and key. The redirect_uri must be under the registered domain. Tokens expire unless you request the no_expiry scope, which the docs advise against unless needed.",
+  "requirements": [
+   "Stack Apps registration",
+   "A domain for the app",
+   "Client ID, secret and key"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the app on Stack Apps",
+    "detail": "Set the application domain."
+   },
+   {
+    "who": "agent",
+    "title": "Build the authorize URL",
+    "detail": "Keep redirect_uri under the registered domain; with an empty scope the app can only identify the user via /me."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "redirect_uri must be under the registered application domain (Stack Exchange docs).",
+   "The no_expiry scope is strongly advised against unless the app needs it."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Stack Apps registration"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "Authentication",
+    "url": "https://api.stackexchange.com/docs/authentication"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "heroku",
+  "name": "Heroku",
+  "category": "Developer tools",
+  "website": "https://dashboard.heroku.com/",
+  "difficulty": 1,
+  "difficulty_reason": "Self-serve OAuth client registration, no review described.",
+  "time": {
+   "setup": "About 30 minutes",
+   "approval_wait": "None stated",
+   "basis": "Heroku OAuth docs"
+  },
+  "summary": "Register an OAuth client with a callback URL and a display name. Only the authorization code grant is supported; include a state value against forgery and pick from the documented scopes.",
+  "requirements": [
+   "Heroku account",
+   "Registered OAuth client",
+   "Callback URL"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the OAuth client",
+    "detail": "The name is shown to users when they authorize."
+   },
+   {
+    "who": "agent",
+    "title": "Build the authorize redirect",
+    "detail": "Use response_type=code, the only supported grant type."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Only the authorization code grant is supported (Heroku docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Heroku account"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "Heroku OAuth",
+    "url": "https://devcenter.heroku.com/articles/oauth"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "mastodon",
+  "name": "Mastodon",
+  "category": "Social",
+  "website": "https://joinmastodon.org/",
+  "difficulty": 2,
+  "difficulty_reason": "No central console: register the app on each server your users are on.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "None stated",
+   "basis": "Mastodon apps and OAuth API docs"
+  },
+  "summary": "There is no single developer portal. Register a credential application on each Mastodon server with POST /api/v1/apps: a client name, redirect URIs and scopes. Since 4.3.0 an app can carry multiple redirect URIs, and the urn:ietf:wg:oauth:2.0:oob value displays the code to the user for copy-paste.",
+  "requirements": [
+   "A Mastodon account for testing",
+   "Per-server app registration",
+   "Redirect URIs, or the out-of-band URI"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "agent",
+    "title": "Register the app per server",
+    "detail": "POST /api/v1/apps with client_name, redirect_uris and scopes."
+   },
+   {
+    "who": "agent",
+    "title": "Build the authorize and token exchange",
+    "detail": "Each server issues its own client credentials for your app."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Registration is per server: credentials from one Mastodon server do not work on another.",
+   "Multiple redirect URIs need server version 4.3.0 or later (Mastodon docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the test Mastodon account"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "apps API",
+    "url": "https://docs.joinmastodon.org/methods/apps/"
+   },
+   {
+    "title": "OAuth API",
+    "url": "https://docs.joinmastodon.org/methods/oauth/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "sentry",
+  "name": "Sentry",
+  "category": "Developer tools",
+  "website": "https://sentry.io/",
+  "difficulty": 2,
+  "difficulty_reason": "Public integrations use the code flow with PKCE; internal integrations skip OAuth.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Sentry authentication docs"
+  },
+  "summary": "Public integrations authorize at sentry.io/oauth/authorize with the code flow: the callback URI must match the registered one, and if you used PKCE in the request, the token exchange needs the code_verifier.",
+  "requirements": [
+   "Sentry organization",
+   "Public integration with a registered callback URI",
+   "Client ID and secret"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the integration",
+    "detail": "Register the callback URI in Sentry."
+   },
+   {
+    "who": "agent",
+    "title": "Run the code flow",
+    "detail": "Send the user to the authorize URL; after approval Sentry redirects with the authorization code."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "The callback URI must match the registered URI (Sentry docs).",
+   "code_verifier is required at token exchange if PKCE was used in the authorization request."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Sentry organization"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Whether publishing a public integration needs a Sentry review was not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Authentication",
+    "url": "https://docs.sentry.io/api/auth/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "vimeo",
+  "name": "Vimeo",
+  "category": "Media",
+  "website": "https://developer.vimeo.com/",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve app on the developer site.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Vimeo API authentication docs"
+  },
+  "summary": "Create an app on the developer site, then use the OAuth authorization workflow for tokens that act on a user's behalf. Send the token in the Authorization bearer header on every API request.",
+  "requirements": [
+   "Vimeo developer account and app",
+   "Redirect URI",
+   "Client ID and secret"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the app",
+    "detail": "Done on the Vimeo developer site."
+   },
+   {
+    "who": "agent",
+    "title": "Run the authorization workflow",
+    "detail": "Request the token, then send it as a bearer token on API calls."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Every API request that needs an access token must carry it in the Authorization bearer header (Vimeo docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Vimeo account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Whether Vimeo reviews apps before public use was not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Authentication",
+    "url": "https://developer.vimeo.com/api/authentication"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "low"
+  }
+ },
+ {
+  "slug": "vercel",
+  "name": "Vercel",
+  "category": "Developer tools",
+  "website": "https://vercel.com/integrations",
+  "difficulty": 3,
+  "difficulty_reason": "Self-serve integration console, but marketplace listing requires Vercel review.",
+  "time": {
+   "setup": "About 2 hours",
+   "approval_wait": "Not stated",
+   "basis": "Vercel create-integration docs"
+  },
+  "summary": "Create the integration in the Integrations Console: the form must be completed in full before you can submit it for review, including accepting partner terms. After submission the integration carries a Community badge and does not appear in the marketplace until approved.",
+  "requirements": [
+   "Vercel account",
+   "Completed integration form",
+   "Redirect URL for the OAuth flow"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the integration in the console",
+    "detail": "Fill the form in full; incomplete forms cannot be submitted."
+   },
+   {
+    "who": "human",
+    "title": "Accept the partner terms",
+    "detail": "Required before the integration can be published."
+   },
+   {
+    "who": "agent",
+    "title": "Build the OAuth flow",
+    "detail": "Exchange the code and store tokens per installation."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Submitted integrations show a Community badge and stay out of the marketplace until approved (Vercel docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Vercel account",
+   "Submit and answer the review"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Review timing was not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Create an integration",
+    "url": "https://vercel.com/docs/integrations/create-integration"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "soundcloud",
+  "name": "SoundCloud",
+  "category": "Media",
+  "website": "https://developers.soundcloud.com/",
+  "difficulty": 2,
+  "difficulty_reason": "Registered app required; token creation is rate limited.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "SoundCloud API guide"
+  },
+  "summary": "All API usage requires a registered application. Acting for a user uses the Authorization Code flow with PKCE. Client credentials tokens are rate limited: 50 per 12 hours per application and 30 per hour per IP, so reuse tokens and use refresh tokens.",
+  "requirements": [
+   "SoundCloud registered app",
+   "Redirect URI matching the registration",
+   "PKCE support"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the application",
+    "detail": "Get the client ID and secret."
+   },
+   {
+    "who": "agent",
+    "title": "Run the code flow with PKCE",
+    "detail": "Send the user to SoundCloud to approve, exchange the returned code with the code_verifier."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Client credentials token creation is limited to 50 per 12 hours per application and 30 per hour per IP address: reuse tokens across instances (SoundCloud docs).",
+   "The redirect URI at exchange must match the one used in the authorization step."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the SoundCloud account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Whether new app registration is open or queued was not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "API guide",
+    "url": "https://developers.soundcloud.com/docs/api/guide"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ }
+]

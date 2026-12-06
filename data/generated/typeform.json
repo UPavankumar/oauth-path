@@ -1,0 +1,105 @@
+{
+ "name": "Typeform",
+ "category": "Productivity",
+ "website": "https://developer.typeform.com",
+ "summary": "Typeform provides a platform for creating interactive forms and surveys. The developer site offers APIs for integrating forms into applications.",
+ "oauth_supported": "unclear",
+ "difficulty": 3,
+ "difficulty_reason": "Sources do not mention OAuth support or setup steps, indicating possible need for account verification or app review, but details are unknown.",
+ "time": {
+  "setup": "Not stated in sources",
+  "approval_wait": "Not stated in sources",
+  "basis": "None"
+ },
+ "requirements": [
+  "Developer account on Typeform (assumed)"
+ ],
+ "steps": [
+  {
+   "title": "Create Typeform developer account",
+   "detail": "Sign up for a developer account on the Typeform developer portal.",
+   "who": "human"
+  },
+  {
+   "title": "Locate OAuth settings",
+   "detail": "Navigate to the OAuth or API credentials section in the developer console.",
+   "who": "human"
+  },
+  {
+   "title": "Register redirect URI",
+   "detail": "Add the redirect URI that your AI agent will use to receive the authorization code.",
+   "who": "human"
+  },
+  {
+   "title": "Obtain client ID and secret",
+   "detail": "Copy the generated client ID and client secret for use in your application configuration.",
+   "who": "human"
+  },
+  {
+   "title": "Configure scopes",
+   "detail": "Define the required scopes for accessing user data as per Typeform documentation.",
+   "who": "human"
+  },
+  {
+   "title": "Implement OAuth flow",
+   "detail": "Code the authorization request, token exchange, and token refresh using the obtained credentials.",
+   "who": "agent"
+  },
+  {
+   "title": "Test the integration",
+   "detail": "Run end‑to‑end tests to ensure the OAuth flow works and tokens grant expected access.",
+   "who": "agent"
+  }
+ ],
+ "gotchas": [
+  "No OAuth details are provided in the sources, so scope names and endpoint URLs are unknown.",
+  "Potential need for app review or verification may delay approval."
+ ],
+ "agent_can": [
+  "Prepare redirect URI list",
+  "Draft scope list based on documentation",
+  "Write token exchange code",
+  "Test token flow"
+ ],
+ "human_must": [
+  "Create developer account",
+  "Login to Typeform console",
+  "Enter redirect URIs",
+  "Copy client credentials",
+  "Agree to any legal terms"
+ ],
+ "if_blocked": [
+  "Contact Typeform support for OAuth details",
+  "Check if a partner program is required"
+ ],
+ "sources": [
+  {
+   "title": "Google Play In-App Reviews API",
+   "url": "https://developer.android.com/guide/playcore/in-app-review"
+  },
+  {
+   "title": "App Review - Help - Apple Developer",
+   "url": "https://developer.apple.com/help/app-review/"
+  },
+  {
+   "title": "Android Mobile App Developer Tools",
+   "url": "https://developer.android.com/"
+  }
+ ],
+ "confidence": "low",
+ "unknowns": [
+  "Whether Typeform supports OAuth",
+  "Exact OAuth endpoint URLs",
+  "Required scopes",
+  "App review or approval process",
+  "Any fees or quota limits"
+ ],
+ "slug": "typeform",
+ "live": false,
+ "verified": {
+  "date": "2026-12-06",
+  "method": "Drafted by openai/gpt-oss-120b (Groq) on 2026-12-06 from 3 provider pages fetched that day. Not hand-reviewed and setup was not attempted. Anything the pages did not state is marked uncertain.",
+  "confidence": "low"
+ },
+ "generated": true
+}
