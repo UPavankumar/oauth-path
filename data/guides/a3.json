@@ -1,0 +1,408 @@
+[
+ {
+  "slug": "mailchimp",
+  "name": "Mailchimp",
+  "category": "Marketing",
+  "website": "https://mailchimp.com/developer/",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve registered app with a redirect URI.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Mailchimp OAuth 2 guide"
+  },
+  "summary": "Register an app, set a redirect URI reachable by the user's browser, and exchange the authorization code. http://127.0.0.1 is allowed for local development.",
+  "requirements": [
+   "Mailchimp account",
+   "Registered app (client ID and secret)",
+   "Redirect URI"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the app in Mailchimp",
+    "detail": "Get the client ID and secret."
+   },
+   {
+    "who": "agent",
+    "title": "Wire the redirect",
+    "detail": "Use a reachable redirect URI; localhost form is allowed for development."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "The redirect URI must be reachable by the user's browser. For local development the guide permits http://127.0.0.1:3000/ style URIs."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Mailchimp account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Review steps for public apps were not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Access user data with OAuth 2",
+    "url": "https://mailchimp.com/developer/marketing/guides/access-user-data-oauth-2/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "intercom",
+  "name": "Intercom",
+  "category": "Customer support",
+  "website": "https://developers.intercom.com/",
+  "difficulty": 2,
+  "difficulty_reason": "OAuth is a setting in the Developer Hub for each development workspace.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Intercom OAuth setup guide"
+  },
+  "summary": "Every development workspace can use OAuth: tick Use OAuth on the Authentication page in the Developer Hub, then add redirect URLs and permissions.",
+  "requirements": [
+   "Intercom Developer Hub app",
+   "Redirect URLs",
+   "Permissions"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Enable OAuth in the Developer Hub",
+    "detail": "Tick Use OAuth on the Authentication page."
+   },
+   {
+    "who": "agent",
+    "title": "Configure redirect URLs and permissions",
+    "detail": "The page says you can include testing as well as production redirect URLs."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "The user sees the permissions you request and approves before being redirected back."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Intercom workspace"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Whether Intercom reviews public apps was not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Setting up OAuth",
+    "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "docusign",
+  "name": "DocuSign",
+  "category": "Documents",
+  "website": "https://developers.docusign.com/",
+  "difficulty": 3,
+  "difficulty_reason": "Authorization code grant needs a user present. Go-live needs more than setup.",
+  "time": {
+   "setup": "Not stated",
+   "approval_wait": "Not stated in the page read",
+   "basis": "DocuSign authorization code grant docs"
+  },
+  "summary": "The authorization code grant needs the user present, so it cannot serve autonomous apps. Confidential clients must secure a client secret; public clients use PKCE.",
+  "requirements": [
+   "DocuSign developer account and integration key",
+   "Redirect URI",
+   "Secure client secret storage, or PKCE for public clients"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create an integration key",
+    "detail": "Done in the DocuSign developer account."
+   },
+   {
+    "who": "agent",
+    "title": "Choose confidential or public flow",
+    "detail": "Public flow uses code_challenge and code_verifier with S256."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Authorization code grant cannot be used by autonomous applications because the user must be present (DocuSign docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the DocuSign developer account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Go-live review steps were not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Authorization code grant",
+    "url": "https://developers.docusign.com/platform/auth/authcode/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "low"
+  }
+ },
+ {
+  "slug": "twitch",
+  "name": "Twitch",
+  "category": "Media",
+  "website": "https://dev.twitch.tv/console/apps",
+  "difficulty": 1,
+  "difficulty_reason": "Self-serve app registration, no review described.",
+  "time": {
+   "setup": "About 20 minutes",
+   "approval_wait": "None stated",
+   "basis": "Twitch app registration docs"
+  },
+  "summary": "Register in the developer console, set a unique name and OAuth redirect URL, and create a client secret for the authorization code flow.",
+  "requirements": [
+   "Twitch account with verified email",
+   "Unique application name",
+   "Client secret for authorization code flow"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Verify your Twitch email and register",
+    "detail": "Twitch emails you to verify the account first."
+   },
+   {
+    "who": "human",
+    "title": "Create a client secret",
+    "detail": "Click New Secret to generate it."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "The application name must be unique among all Twitch applications."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Twitch account"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "Register your app",
+    "url": "https://dev.twitch.tv/docs/authentication/register-app/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "strava",
+  "name": "Strava",
+  "category": "Fitness",
+  "website": "https://www.strava.com/settings/api",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve app with a callback domain. Rate and athlete limits are not in the page read.",
+  "time": {
+   "setup": "About 30 minutes",
+   "approval_wait": "Not stated",
+   "basis": "Strava authentication docs"
+  },
+  "summary": "Create an API application with a callback domain. The redirect URI must be within that domain; localhost and 127.0.0.1 are allowed.",
+  "requirements": [
+   "Strava account",
+   "Callback domain",
+   "Scopes such as activity read or write"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the API application",
+    "detail": "Set the authorization callback domain."
+   },
+   {
+    "who": "agent",
+    "title": "Build the authorize URL",
+    "detail": "Use response_type=code and an approval prompt setting."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "redirect_uri must be within the callback domain you registered; localhost and 127.0.0.1 are whitelisted (Strava docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Strava account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Athlete capacity limits were not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Authentication",
+    "url": "https://developers.strava.com/docs/authentication/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "square",
+  "name": "Square",
+  "category": "Payments",
+  "website": "https://developer.squareup.com/apps",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve. HTTPS redirect required outside sandbox.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Square OAuth API overview"
+  },
+  "summary": "Sellers approve the permissions you request. Use the code flow with a client secret, or PKCE for public clients. The redirect URL must be HTTPS, except localhost in the sandbox.",
+  "requirements": [
+   "Square developer account and app",
+   "HTTPS redirect URL",
+   "Client secret for the code flow"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the app in the Developer Console",
+    "detail": "Get the application ID and secret."
+   },
+   {
+    "who": "agent",
+    "title": "Build the authorization URL",
+    "detail": "The seller approves the permissions you requested."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "The OAuth API requires an HTTPS redirect URL; for Sandbox testing you can use HTTP with localhost (Square docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Square developer account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Whether Square reviews apps before production was not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "OAuth API overview",
+    "url": "https://developer.squareup.com/docs/oauth-api/overview"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ }
+]

@@ -1,0 +1,775 @@
+[
+ {
+  "slug": "stripe-connect",
+  "name": "Stripe Connect",
+  "category": "Payments",
+  "website": "https://dashboard.stripe.com/settings/connect",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve platform setup. Redirect URLs must be pre-registered in platform settings.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Stripe Connect OAuth for Standard accounts"
+  },
+  "summary": "Platforms connect Standard accounts through Stripe OAuth. You get a client_id, register every redirect URL in platform settings, and send users to connect.stripe.com.",
+  "requirements": [
+   "Stripe account with a Connect platform",
+   "Client ID (live or test)",
+   "All redirect URLs registered in platform settings"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Enable Connect and register redirect URLs",
+    "detail": "You must specify every redirect URL in your platform settings."
+   },
+   {
+    "who": "agent",
+    "title": "Build the connect link",
+    "detail": "Link to connect.stripe.com/oauth/authorize with response_type=code, your client_id and scope=read_write."
+   },
+   {
+    "who": "agent",
+    "title": "Use a test client_id first",
+    "detail": "Each client_id is either live or test. A sandbox client_id connects to a sandbox account."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Since June 2021, platforms using OAuth with read_write scope cannot connect to Standard accounts that are controlled by another platform (Stripe docs).",
+   "If you omit redirect_uri, Stripe uses the platform setting, so keep settings in sync."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Stripe account and activate Connect"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Whether Stripe reviews platforms before live use was not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "OAuth for Standard accounts",
+    "url": "https://docs.stripe.com/connect/oauth-standard-accounts"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "quickbooks",
+  "name": "QuickBooks Online (Intuit)",
+  "category": "Accounting",
+  "website": "https://developer.intuit.com/",
+  "difficulty": 3,
+  "difficulty_reason": "Sandbox keys are immediate. Production keys are a separate section of the developer app.",
+  "time": {
+   "setup": "About 1 to 2 hours",
+   "approval_wait": "Not stated in the page read",
+   "basis": "Intuit OAuth 2.0 docs"
+  },
+  "summary": "Intuit gives separate credentials for a sandbox company and for production. Authorization uses OAuth 2.0 and a redirect to Intuit's authorization page.",
+  "requirements": [
+   "Intuit developer account and app",
+   "Development keys for the sandbox",
+   "Production keys for live data",
+   "Redirect URL"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the app and get development keys",
+    "detail": "Use Development > Keys & OAuth for sandbox testing."
+   },
+   {
+    "who": "agent",
+    "title": "Build and test against a sandbox company",
+    "detail": "Set the SDK environment to sandbox until you switch."
+   },
+   {
+    "who": "human",
+    "title": "Get production keys",
+    "detail": "Use Production > Keys & OAuth. Intuit may ask for details before issuing them, which the page read does not cover."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Sandbox and production use different keys and the SDK takes an environment value of sandbox or production."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Intuit developer account",
+   "Complete any production-key questionnaire"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Production keys requirements (such as an assessment) are not in the lines read."
+  ],
+  "sources": [
+   {
+    "title": "OAuth 2.0 docs",
+    "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-2.0"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "xero",
+  "name": "Xero",
+  "category": "Accounting",
+  "website": "https://developer.xero.com/app/manage",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve OAuth 2.0 with strict redirect rules.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated in the page read",
+   "basis": "Xero OAuth 2.0 auth flow guide"
+  },
+  "summary": "Register an app, set an https redirect URI, request scopes (add offline_access for refresh tokens) and exchange the code for tokens.",
+  "requirements": [
+   "Xero developer account",
+   "https redirect URI (http://localhost allowed for testing)",
+   "offline_access scope for refresh tokens"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the app in the developer portal",
+    "detail": "Set the redirect URI."
+   },
+   {
+    "who": "agent",
+    "title": "Request scopes",
+    "detail": "Request OpenID scopes for an identity token and offline_access for a refresh token."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "The redirect URI must be https. For testing http://localhost/ works but http://127.0.0.1 does not (Xero docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Xero developer account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Certification and connection limits for public apps were not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Auth flow",
+    "url": "https://developer.xero.com/documentation/guides/oauth2/auth-flow/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "airtable",
+  "name": "Airtable",
+  "category": "Productivity",
+  "website": "https://airtable.com/create/oauth",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve. Privacy policy and terms URLs are required before other users can authorize.",
+  "time": {
+   "setup": "About 30 minutes",
+   "approval_wait": "Not stated",
+   "basis": "Airtable OAuth integrations guide"
+  },
+  "summary": "Create an OAuth integration in the builder hub. You need privacy policy and terms of service URLs before sharing it with other users.",
+  "requirements": [
+   "Airtable account",
+   "Privacy policy URL and Terms of service URL",
+   "Redirect URL and scopes"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the OAuth integration",
+    "detail": "Create it in Airtable's developer hub."
+   },
+   {
+    "who": "agent",
+    "title": "Draft policy URLs and consent text",
+    "detail": "Prepare the privacy and terms pages you must link."
+   },
+   {
+    "who": "human",
+    "title": "Publish policy pages",
+    "detail": "Others will be unable to authorize until both URLs are set."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Generating a client secret can be a breaking change for existing authorization requests: they fail until you send the secret (Airtable docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Airtable account",
+   "Publish privacy policy and terms"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "OAuth integrations",
+    "url": "https://airtable.com/developers/web/guides/oauth-integrations"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "x-twitter",
+  "name": "X (Twitter)",
+  "category": "Social",
+  "website": "https://developer.x.com/",
+  "difficulty": 3,
+  "difficulty_reason": "OAuth 2.0 authorization code flow is documented. Access tiers and approvals are not covered by the page read.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated in the page read",
+   "basis": "X OAuth 2.0 authorization code flow docs"
+  },
+  "summary": "X supports the OAuth 2.0 authorization code flow so an app can act on behalf of users. The auth code expires 30 seconds after the app owner receives it, so exchange it immediately.",
+  "requirements": [
+   "X developer account and project/app",
+   "Redirect URL",
+   "state value against CSRF"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the app in the developer portal",
+    "detail": "Account, plan and app setup need your X login."
+   },
+   {
+    "who": "agent",
+    "title": "Implement code exchange",
+    "detail": "The auth code has a 30-second window after you receive an approved code."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Auth code lifetime is 30 seconds once the app owner receives it (X docs).",
+   "The page notes OAuth 2.0 per-app limits for Tweets lookup and Users lookup differ from OAuth 1.0a."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the developer account and any paid plan"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Plan pricing and approval steps are not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Authorization code flow",
+    "url": "https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "low"
+  }
+ },
+ {
+  "slug": "linkedin",
+  "name": "LinkedIn",
+  "category": "Social",
+  "website": "https://www.linkedin.com/developers/apps",
+  "difficulty": 4,
+  "difficulty_reason": "Self-serve sign-in products exist, but the scopes you get depend on products or partner programs your app has.",
+  "time": {
+   "setup": "Not stated",
+   "approval_wait": "Not stated in the page read; partner programs are gated",
+   "basis": "LinkedIn authorization code flow docs"
+  },
+  "summary": "The scopes available to your app depend on which Products or Partner Programs your app has access to. The Auth tab in the Developer Portal shows what you have.",
+  "requirements": [
+   "LinkedIn developer app",
+   "Access to the Products or Partner Programs that include your scopes",
+   "Redirect URL"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the app in the Developer Portal",
+    "detail": "Check the Auth tab to see which scopes you currently have."
+   },
+   {
+    "who": "human",
+    "title": "Request products or partner programs",
+    "detail": "Required for scopes your app does not yet have."
+   },
+   {
+    "who": "agent",
+    "title": "Build the authorization request",
+    "detail": "Scopes must be explicitly requested, space-delimited and URL-encoded."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "The authorization code has a 30-minute lifespan and must be used in that time (LinkedIn docs).",
+   "Access tokens are about 500 characters, so plan storage accordingly."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the app and company association",
+   "Apply to products or partner programs"
+  ],
+  "if_blocked": [
+   "If the scope you need is not available, you need the matching product or partner program."
+  ],
+  "unknowns": [
+   "Which products are self-serve versus gated is not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Authorization code flow",
+    "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "low"
+  }
+ },
+ {
+  "slug": "canva",
+  "name": "Canva",
+  "category": "Design",
+  "website": "https://www.canva.com/developers/",
+  "difficulty": 2,
+  "difficulty_reason": "Public or private Connect apps use OAuth with PKCE.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Canva Connect authentication docs"
+  },
+  "summary": "Public and private apps act for a Canva user via the authorization code flow with PKCE. Select scopes for your app type and set at least one redirect URL.",
+  "requirements": [
+   "Canva developer account",
+   "At least one authentication redirect URL",
+   "PKCE implementation"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the integration in the developer portal",
+    "detail": "Choose public or private app type and scopes."
+   },
+   {
+    "who": "agent",
+    "title": "Implement PKCE",
+    "detail": "A starter kit for the Canva REST APIs is linked from the docs."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Public and private apps act on behalf of a user, so the user must authorize before your app can access resources."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Canva developer account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Public release review steps were not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Authentication",
+    "url": "https://www.canva.dev/docs/connect/authentication/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "pinterest",
+  "name": "Pinterest",
+  "category": "Social",
+  "website": "https://developers.pinterest.com/apps/",
+  "difficulty": 3,
+  "difficulty_reason": "Register an app with at least one redirect URI. Access levels are not covered by the page read.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated in the page read",
+   "basis": "Pinterest authentication docs"
+  },
+  "summary": "Register an app and at least one redirect URI, then request scopes the user grants. Each scope allows different API requests.",
+  "requirements": [
+   "Pinterest developer account",
+   "Redirect URI",
+   "Scopes"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the app",
+    "detail": "You provide at least one redirect URI at registration."
+   },
+   {
+    "who": "agent",
+    "title": "Select scopes and exchange the code",
+    "detail": "Scopes are the permissions users give your app."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Scopes decide which API requests are possible, such as creating ads."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Pinterest account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Access tier or review steps were not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Set up authentication and authorization",
+    "url": "https://developers.pinterest.com/docs/getting-started/set-up-authentication-and-authorization/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "low"
+  }
+ },
+ {
+  "slug": "gitlab",
+  "name": "GitLab",
+  "category": "Developer tools",
+  "website": "https://gitlab.com/-/user_settings/applications",
+  "difficulty": 1,
+  "difficulty_reason": "Self-serve application registration with scopes.",
+  "time": {
+   "setup": "About 20 minutes",
+   "approval_wait": "None stated",
+   "basis": "GitLab OAuth2 API docs"
+  },
+  "summary": "Register an application and enable scopes to limit access. Use HTTPS redirect URIs in production; insecure HTTP is allowed in development.",
+  "requirements": [
+   "GitLab account",
+   "Redirect URI (HTTPS in production)",
+   "PKCE for public clients"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the application",
+    "detail": "Enable only the scopes you need."
+   },
+   {
+    "who": "agent",
+    "title": "Implement PKCE",
+    "detail": "Generate STATE, CODE_VERIFIER and CODE_CHALLENGE before starting the flow."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "For production, use HTTPS for the redirect_uri. GitLab allows insecure HTTP redirect URIs only for development."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the GitLab account or group"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "OAuth 2.0 identity provider API",
+    "url": "https://docs.gitlab.com/ee/api/oauth2.html"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "monday",
+  "name": "monday.com",
+  "category": "Project management",
+  "website": "https://developer.monday.com/",
+  "difficulty": 2,
+  "difficulty_reason": "Create an app in the Developer Center and set scopes and redirect URLs.",
+  "time": {
+   "setup": "About 30 minutes",
+   "approval_wait": "Not stated in the page read",
+   "basis": "monday.com OAuth docs"
+  },
+  "summary": "Create an app, copy the client_id and client_secret, and set scopes and redirect URLs under OAuth & Permissions.",
+  "requirements": [
+   "monday.com account with Developer Center access",
+   "Redirect URLs",
+   "Scopes"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the app",
+    "detail": "Copy the client ID and secret."
+   },
+   {
+    "who": "agent",
+    "title": "Configure scopes and redirect URLs",
+    "detail": "Set them in the OAuth & Permissions tab before starting the flow."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Users with multiple accounts need handling (see the page)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the monday.com account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Public listing review steps were not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "OAuth",
+    "url": "https://developer.monday.com/apps/docs/oauth"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "tiktok",
+  "name": "TikTok",
+  "category": "Social",
+  "website": "https://developers.tiktok.com/",
+  "difficulty": 4,
+  "difficulty_reason": "Not confirmed from the page read. Access depends on app approval for products.",
+  "time": {
+   "setup": "Not stated",
+   "approval_wait": "Not stated",
+   "basis": "TikTok Login Kit access token docs"
+  },
+  "summary": "TikTok uses Login Kit for user authorization. The page read only covers token handling, so the approval path is unconfirmed.",
+  "requirements": [
+   "TikTok developer account",
+   "Login Kit product enabled",
+   "Server-side token storage"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the app in the developer portal",
+    "detail": "Add the products and scopes you need."
+   },
+   {
+    "who": "human",
+    "title": "Submit for approval if the portal requires it",
+    "detail": "The page read does not state this."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "TikTok recommends storing and managing all tokens on the server side."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the developer account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Approval and audit steps were not in the page read. Treat this guide as incomplete."
+  ],
+  "sources": [
+   {
+    "title": "Manage user access tokens",
+    "url": "https://developers.tiktok.com/doc/login-kit-manage-user-access-tokens"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "low"
+  }
+ }
+]
