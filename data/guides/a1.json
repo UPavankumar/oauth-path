@@ -1,0 +1,1128 @@
+[
+ {
+  "slug": "google",
+  "name": "Google (Gmail, Drive, Calendar)",
+  "category": "Productivity",
+  "website": "https://console.cloud.google.com/",
+  "difficulty": 4,
+  "difficulty_reason": "Self-serve to start, but sensitive and restricted scopes need Google verification, and restricted scopes add an assessment.",
+  "time": {
+   "setup": "About 1 hour to get a working test app",
+   "approval_wait": "Sensitive scopes: up to 10 days. Restricted scopes: several weeks, plus a security assessment",
+   "basis": "Stated on Google's sensitive and restricted scope verification pages"
+  },
+  "summary": "Create the OAuth client in a Google Cloud project right away. To serve the public with sensitive or restricted scopes, Google has to verify the app first.",
+  "requirements": [
+   "A Google Cloud project",
+   "OAuth consent screen with app name, support email, privacy policy and domain ownership",
+   "Redirect URIs for each environment",
+   "For sensitive scopes: written scope justifications and a demo video",
+   "For restricted scopes: an assessment by an approved assessor"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the project and OAuth client",
+    "detail": "Sign in to Google Cloud Console, create a project, configure the consent screen and create an OAuth client ID. This needs your Google account."
+   },
+   {
+    "who": "agent",
+    "title": "Keep the app in Testing while building",
+    "detail": "Testing mode is limited to 100 listed test users, and for external apps refresh tokens expire in 7 days. An agent can build against that."
+   },
+   {
+    "who": "human",
+    "title": "Verify your domain and brand",
+    "detail": "Confirm the domain in Search Console and fill the consent screen. Brand verification usually takes 2 to 3 business days after submission."
+   },
+   {
+    "who": "agent",
+    "title": "Draft the verification submission",
+    "detail": "An agent can write scope justifications and script the demo video, based on the scopes you declared."
+   },
+   {
+    "who": "human",
+    "title": "Submit for verification",
+    "detail": "Submit in the Verification Center and answer Google's follow-up questions. Sensitive scope verification can take up to 10 days."
+   },
+   {
+    "who": "human",
+    "title": "Restricted scopes only: security assessment",
+    "detail": "Hire an approved assessor. Google says the restricted process can take several weeks, and the assessment repeats every 12 months."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Apps in Testing: max 100 test users and 7-day refresh tokens for external apps (Google docs).",
+   "Apps that use only non-sensitive scopes do not have to complete verification, but a lighter brand check applies if you want your name and logo on the consent screen.",
+   "Use separate Google Cloud projects for testing and production (Google policy page).",
+   "Personal-mode apps skip verification and the user cap, but are for your own account."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Google account, domain and legal identity",
+   "Record and submit the demo video, and answer reviewer emails",
+   "Hire and pay a security assessor for restricted scopes"
+  ],
+  "if_blocked": [
+   "Do not launch to the public on sensitive scopes while unverified: users see an unverified app warning and a user cap applies.",
+   "Narrow scopes to non-sensitive ones if a feature does not need Gmail or Drive content."
+  ],
+  "unknowns": [
+   "Assessor cost for restricted scopes is not stated in the cited pages."
+  ],
+  "sources": [
+   {
+    "title": "OAuth app verification help",
+    "url": "https://support.google.com/cloud/answer/13463073"
+   },
+   {
+    "title": "Sensitive scope verification",
+    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+   },
+   {
+    "title": "Restricted scope verification",
+    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+   },
+   {
+    "title": "Brand verification",
+    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification"
+   },
+   {
+    "title": "OAuth 2.0 overview",
+    "url": "https://developers.google.com/identity/protocols/oauth2"
+   },
+   {
+    "title": "Testing mode and test users",
+    "url": "https://support.google.com/cloud/answer/15549945"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "microsoft",
+  "name": "Microsoft (Entra ID, Microsoft 365, Graph)",
+  "category": "Productivity",
+  "website": "https://entra.microsoft.com/",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve registration. Publisher verification is optional but affects what enterprise admins allow.",
+  "time": {
+   "setup": "About 30 minutes",
+   "approval_wait": "Not published in the sources. Publisher verification needs a verified Partner Program account",
+   "basis": "Microsoft publisher verification overview"
+  },
+  "summary": "Register an app in the Microsoft Entra admin center, choose who can sign in, and add redirect URIs. Multitenant apps benefit from a verified publisher.",
+  "requirements": [
+   "A Microsoft Entra tenant and a role such as Application Developer",
+   "Redirect URIs for each environment",
+   "A client secret or certificate",
+   "For publisher verification: a verified Microsoft AI Cloud Partner Program account"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the application",
+    "detail": "Sign in to the Microsoft Entra admin center as at least an Application Developer and create an app registration."
+   },
+   {
+    "who": "human",
+    "title": "Choose supported account types",
+    "detail": "Microsoft recommends single tenant for most apps. Pick multitenant only if customers outside your tenant sign in."
+   },
+   {
+    "who": "agent",
+    "title": "Configure permissions",
+    "detail": "An agent can list the Microsoft Graph permissions needed and mark which ones need admin consent."
+   },
+   {
+    "who": "human",
+    "title": "Create a client secret",
+    "detail": "Create the secret in the portal and hand it over through a secure channel."
+   },
+   {
+    "who": "human",
+    "title": "Optional: verify the publisher",
+    "detail": "Needs a verified Partner Program account. A blue verified badge then shows on the consent prompt."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Publisher verification applies mainly to multitenant apps using OAuth 2.0 and OpenID Connect.",
+   "Organization admins can set user consent policies that use publisher verification status, so unverified apps can be blocked from user consent in some organizations (per the overview page)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Entra tenant and Partner Program account",
+   "Create and rotate the client secret",
+   "Obtain admin consent where required"
+  ],
+  "if_blocked": [
+   "If a customer admin blocks consent, ask them to grant admin consent or complete publisher verification."
+  ],
+  "unknowns": [
+   "Time for Partner Program verification is not stated in the cited pages."
+  ],
+  "sources": [
+   {
+    "title": "Register an application",
+    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+   },
+   {
+    "title": "Publisher verification overview",
+    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "github",
+  "name": "GitHub",
+  "category": "Developer tools",
+  "website": "https://github.com/settings/developers",
+  "difficulty": 1,
+  "difficulty_reason": "Self-serve under your account or an organization. No review.",
+  "time": {
+   "setup": "About 10 minutes",
+   "approval_wait": "None stated. Organizations may restrict third-party apps",
+   "basis": "GitHub docs on creating OAuth apps and OAuth app access restrictions"
+  },
+  "summary": "Register an OAuth app under a personal account or an organization you administer. No GitHub review is described.",
+  "requirements": [
+   "A GitHub account, or admin access to an organization",
+   "Authorization callback URL",
+   "Plan for expiring user tokens"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the OAuth app",
+    "detail": "Create it under your personal account or an organization where you have admin access. GitHub warns to use only information you consider public."
+   },
+   {
+    "who": "agent",
+    "title": "Wire up the callback",
+    "detail": "Use a callback URL without a fragment. GitHub says authorization requests with a URL fragment will be rejected from February 1, 2027."
+   },
+   {
+    "who": "human",
+    "title": "Organization owners: approve access if restricted",
+    "detail": "Organizations can restrict OAuth app access; an owner then has to approve your app."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Starting January 5, 2027, new GitHub Apps and OAuth apps on GitHub.com support only expiring user access tokens (GitHub docs).",
+   "If several callback URLs are configured, GitHub redirects to the first one in some cases (authorizing docs).",
+   "GitHub Apps can act without a user and have centralized webhooks, which can fit agent products better than OAuth apps."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the GitHub account or organization",
+   "Create the app and secret",
+   "Ask an org owner to approve if access is restricted"
+  ],
+  "if_blocked": [
+   "Ask the organization owner to approve the app, or move to a GitHub App."
+  ],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "Creating an OAuth app",
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+   },
+   {
+    "title": "Authorizing OAuth apps",
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
+   },
+   {
+    "title": "GitHub Apps vs OAuth apps",
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps"
+   },
+   {
+    "title": "OAuth app access restrictions",
+    "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "slack",
+  "name": "Slack",
+  "category": "Communication",
+  "website": "https://api.slack.com/apps",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve app creation. Marketplace review is only for listing.",
+  "time": {
+   "setup": "About 30 minutes",
+   "approval_wait": "Marketplace review time is not stated in the pages read",
+   "basis": "Slack distribution and Marketplace review pages"
+  },
+  "summary": "Create a Slack app, request bot and user scopes, and install via OAuth. Apps can be distributed unlisted or listed through the Marketplace review.",
+  "requirements": [
+   "A Slack workspace where you can create apps",
+   "Bot and user scopes",
+   "Redirect URL",
+   "For listing: Marketplace review"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the app",
+    "detail": "Create the app at api.slack.com/apps in a workspace you control."
+   },
+   {
+    "who": "agent",
+    "title": "Configure scopes and the install URL",
+    "detail": "Bot scopes go in scope=, user scopes in user_scope=. An agent can build the authorize URL."
+   },
+   {
+    "who": "human",
+    "title": "Install and distribute",
+    "detail": "Install to your workspace. For other workspaces, enable distribution; a listing needs Marketplace review."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Do not mix Sign in with Slack user scopes with other scopes in one flow: a scope conflict occurs and they need separate flows (Slack docs).",
+   "Slack apps can be distributed in a listed or unlisted fashion.",
+   "GovSlack apps use slack-gov.com for authorization."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the workspace and app",
+   "Click Install and approve scopes",
+   "Submit for Marketplace review if you want a listing"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Review duration and current rate-limit treatment of unlisted commercial apps need a check on the rate limit page."
+  ],
+  "sources": [
+   {
+    "title": "Installing with OAuth",
+    "url": "https://docs.slack.dev/authentication/installing-with-oauth"
+   },
+   {
+    "title": "App lifecycle and distribution",
+    "url": "https://docs.slack.dev/distribution/"
+   },
+   {
+    "title": "Marketplace review process",
+    "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"
+   },
+   {
+    "title": "Rate limits",
+    "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "notion",
+  "name": "Notion",
+  "category": "Productivity",
+  "website": "https://www.notion.so/profile/integrations",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve. A public OAuth integration can be installed in any workspace.",
+  "time": {
+   "setup": "About 30 to 60 minutes",
+   "approval_wait": "Not published in the page read",
+   "basis": "Notion authorization guide"
+  },
+  "summary": "Choose between an internal connection token, a personal access token, or an OAuth integration. OAuth is the one that lets each user connect their own workspace.",
+  "requirements": [
+   "A Notion workspace; creating an internal connection needs workspace owner",
+   "Redirect URI for OAuth integrations",
+   "Users pick which pages to share"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the integration",
+    "detail": "Create it in the Notion developer portal. Internal connections require a workspace owner."
+   },
+   {
+    "who": "agent",
+    "title": "Implement the OAuth flow",
+    "detail": "OAuth integrations follow standard OAuth 2.0 and can be installed in any workspace within their installation scope."
+   },
+   {
+    "who": "human",
+    "title": "Users share pages",
+    "detail": "Before a connection can read a page it must be shared with the connection."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "A personal access token acts as the user who created it and has no OAuth flow; use OAuth when each user must authorize your app (Notion docs).",
+   "Page access is explicit: pages must be shared with the connection."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the workspace and create the integration",
+   "Share pages with the connection"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Public integration requirements (privacy policy and similar fields) were not confirmed on the page read."
+  ],
+  "sources": [
+   {
+    "title": "Authorization",
+    "url": "https://developers.notion.com/guides/get-started/authorization"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "hubspot",
+  "name": "HubSpot",
+  "category": "CRM",
+  "website": "https://developers.hubspot.com/",
+  "difficulty": 3,
+  "difficulty_reason": "Developer account and OAuth are self-serve. Marketplace listing adds review.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Marketplace review time not stated in the page read",
+   "basis": "HubSpot OAuth guide for legacy public apps"
+  },
+  "summary": "Any app installed by multiple HubSpot accounts or listed on the Marketplace must use OAuth. Installing users need Super Admin or Marketplace Access permissions.",
+  "requirements": [
+   "A HubSpot developer account",
+   "Client ID and secret",
+   "Redirect URL",
+   "Installing user with Super Admin or Marketplace Access"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the app in a developer account",
+    "detail": "Create the public app and copy its client ID and secret."
+   },
+   {
+    "who": "agent",
+    "title": "Build the authorization URL",
+    "detail": "Include client_id, scope and redirect_uri. Use the per-account URL form when you target one portal."
+   },
+   {
+    "who": "human",
+    "title": "Install with an admin",
+    "detail": "The installer must be a Super Admin or have Marketplace Access permissions."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Access tokens reflect the scopes the app asked for, not the user's own permissions.",
+   "The source page covers legacy public apps. Apps on the new developer platform have a different guide."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the developer account",
+   "Approve the install as an admin"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Listing review steps and time were not read."
+  ],
+  "sources": [
+   {
+    "title": "OAuth guide (legacy public apps)",
+    "url": "https://developers.hubspot.com/docs/apps/legacy-apps/authentication/working-with-oauth"
+   },
+   {
+    "title": "OAuth quickstart",
+    "url": "https://developers.hubspot.com/docs/guides/apps/authentication/oauth-quickstart-guide"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "atlassian",
+  "name": "Atlassian (Jira, Confluence)",
+  "category": "Productivity",
+  "website": "https://developer.atlassian.com/console/myapps/",
+  "difficulty": 3,
+  "difficulty_reason": "Self-serve OAuth 2.0 (3LO). Users see a warning on unreviewed integrations.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Atlassian OAuth 2.0 (3LO) page"
+  },
+  "summary": "Create an OAuth 2.0 integration in the developer console and set a callback URL. Users installing an unapproved integration are warned that Atlassian has not reviewed it.",
+  "requirements": [
+   "Atlassian developer console access",
+   "Callback URL that exactly matches redirect_uri",
+   "Scopes"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the OAuth 2.0 integration",
+    "detail": "Create it in the developer console and set the callback URL."
+   },
+   {
+    "who": "agent",
+    "title": "Build the authorize request",
+    "detail": "Pass scope, redirect_uri and state; the redirect_uri must match the callback URL."
+   },
+   {
+    "who": "human",
+    "title": "Optional: get the integration reviewed",
+    "detail": "Atlassian says an integration can be reviewed and approved, and recommends identifying your app in the Marketplace."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Users who install an unapproved OAuth 2.0 integration are warned it has not been reviewed.",
+   "One authorization can apply to multiple sites where the app is installed, subject to scopes."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Atlassian developer account",
+   "Submit for review if you want to remove the warning"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Review turnaround is not stated."
+  ],
+  "sources": [
+   {
+    "title": "OAuth 2.0 (3LO) apps",
+    "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "dropbox",
+  "name": "Dropbox",
+  "category": "Storage",
+  "website": "https://www.dropbox.com/developers/apps",
+  "difficulty": 3,
+  "difficulty_reason": "Self-serve, but apps are in development status until production approval.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated. After 50 linked users you have two weeks to apply for production",
+   "basis": "Dropbox developer guide"
+  },
+  "summary": "A new app starts in development status and can be linked to your own account plus a limited number of others. Production status needs Dropbox review.",
+  "requirements": [
+   "Dropbox account",
+   "Scopes chosen on the Permissions tab",
+   "Content access level: app folder or full Dropbox"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the app",
+    "detail": "Create it in the App Console and choose access level."
+   },
+   {
+    "who": "agent",
+    "title": "Select least-privilege scopes",
+    "detail": "Dropbox reviews that you do not request unnecessarily broad permission."
+   },
+   {
+    "who": "human",
+    "title": "Apply for production",
+    "detail": "Do this before you reach the user cap. Per the guide, once a development app links 50 users you have two weeks to apply."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Development apps can link only up to 500 total users, and a 50-user mark starts a two-week window to apply for production (Dropbox guide).",
+   "Dropbox review checks branding guidelines and terms."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Dropbox account",
+   "Submit production application"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Production review duration is not stated in the pages read."
+  ],
+  "sources": [
+   {
+    "title": "Developer guide",
+    "url": "https://www.dropbox.com/developers/reference/developer-guide"
+   },
+   {
+    "title": "OAuth guide",
+    "url": "https://www.dropbox.com/developers/reference/oauth-guide"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "zoom",
+  "name": "Zoom",
+  "category": "Communication",
+  "website": "https://marketplace.zoom.us/",
+  "difficulty": 3,
+  "difficulty_reason": "Needs developer permissions on a Zoom account. Publishing to Marketplace uses production credentials.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Zoom OAuth app creation guide"
+  },
+  "summary": "Build an OAuth app on the Zoom App Marketplace. You must be account owner, admin, or have the Zoom for developers role.",
+  "requirements": [
+   "Zoom account owner, admin or Zoom for developers role",
+   "OAuth redirect URL",
+   "Choice of user-managed or admin-managed app"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Get developer access",
+    "detail": "If the Developer link is missing, an admin must enable the Zoom for developers role."
+   },
+   {
+    "who": "agent",
+    "title": "Pick app management type and scopes",
+    "detail": "Admin-managed and user-managed apps get different features and scopes."
+   },
+   {
+    "who": "human",
+    "title": "Use production credentials to publish",
+    "detail": "Development and production credentials differ."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Refresh tokens expire after 90 days (Zoom docs).",
+   "Changing the app management type later means you must reconfirm features and scopes."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Hold or request the developer role",
+   "Publish the app"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Marketplace review time is not stated in the pages read."
+  ],
+  "sources": [
+   {
+    "title": "Create an OAuth app",
+    "url": "https://developers.zoom.us/docs/integrations/create/"
+   },
+   {
+    "title": "OAuth",
+    "url": "https://developers.zoom.us/docs/integrations/oauth/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "spotify",
+  "name": "Spotify",
+  "category": "Media",
+  "website": "https://developer.spotify.com/dashboard",
+  "difficulty": 3,
+  "difficulty_reason": "Dev mode is self-serve but capped at 5 users. Wider audiences need extended quota mode.",
+  "time": {
+   "setup": "About 30 minutes",
+   "approval_wait": "Not stated in the page read",
+   "basis": "Spotify quota modes page"
+  },
+  "summary": "New apps start in development mode, where up to 5 authenticated Spotify users can use the app. Extended quota mode is for apps ready for a wider audience.",
+  "requirements": [
+   "Spotify account",
+   "Redirect URIs",
+   "Allowlist of users in development mode"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the app in the dashboard",
+    "detail": "Register redirect URIs and note the client ID."
+   },
+   {
+    "who": "agent",
+    "title": "Build in development mode",
+    "detail": "Allowlist testers by following the steps on the quota page."
+   },
+   {
+    "who": "human",
+    "title": "Apply for extended quota mode",
+    "detail": "Needed before general users can sign in."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Up to 5 authenticated users can use a development mode app.",
+   "Users may be able to log in to a development mode app without being allowlisted; they will not get API access (see page)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the developer account",
+   "Submit the extended quota application"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Extended quota criteria and timing were not in the lines read."
+  ],
+  "sources": [
+   {
+    "title": "Quota modes",
+    "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "discord",
+  "name": "Discord",
+  "category": "Communication",
+  "website": "https://discord.com/developers/applications",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve for common scopes. Some scopes need Discord approval.",
+  "time": {
+   "setup": "About 20 minutes",
+   "approval_wait": "Not stated; some scopes are partner-only",
+   "basis": "Discord OAuth2 docs"
+  },
+  "summary": "Create an application and request standard scopes. Some scopes need approval and some are only for approved partners.",
+  "requirements": [
+   "Discord account",
+   "Redirect URI",
+   "PKCE (S256) for public clients"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the application",
+    "detail": "Create it in the Developer Portal."
+   },
+   {
+    "who": "agent",
+    "title": "Pick scopes",
+    "detail": "Avoid scopes that need approval unless essential."
+   },
+   {
+    "who": "human",
+    "title": "Request partner scopes if needed",
+    "detail": "Speak to your Discord account manager for partner-only scopes."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Requesting an unapproved scope from a user may cause errors or undocumented behavior (Discord docs).",
+   "The none client auth method needs an S256 PKCE code_verifier."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the application",
+   "Contact Discord for gated scopes"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "OAuth2",
+    "url": "https://discord.com/developers/docs/topics/oauth2"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "asana",
+  "name": "Asana",
+  "category": "Project management",
+  "website": "https://app.asana.com/0/my-apps",
+  "difficulty": 1,
+  "difficulty_reason": "Self-serve in the developer console. Scopes are declared at registration.",
+  "time": {
+   "setup": "About 20 minutes",
+   "approval_wait": "None stated",
+   "basis": "Asana OAuth docs"
+  },
+  "summary": "Register an app, set a redirect URL and permission scopes. Only pre-approved scopes are accepted at authorization.",
+  "requirements": [
+   "Asana account",
+   "Redirect URL",
+   "Permission scopes"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the app",
+    "detail": "Name and redirect URL are collected at registration."
+   },
+   {
+    "who": "agent",
+    "title": "Set scopes",
+    "detail": "Only scopes listed at registration will be accepted later; scopes can be updated in the console."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Native or command-line apps use a special redirect URL (Asana docs).",
+   "The sample OAuth servers in the guide are for learning only."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Asana account"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "OAuth",
+    "url": "https://developers.asana.com/docs/oauth"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "linear",
+  "name": "Linear",
+  "category": "Project management",
+  "website": "https://linear.app/settings/api",
+  "difficulty": 1,
+  "difficulty_reason": "Self-serve. Admins can manage the OAuth application.",
+  "time": {
+   "setup": "About 20 minutes",
+   "approval_wait": "None stated",
+   "basis": "Linear OAuth 2.0 docs"
+  },
+  "summary": "Create an OAuth2 application, add redirect callback URLs and request scopes. Linear recommends a dedicated workspace for the app.",
+  "requirements": [
+   "Linear workspace",
+   "Redirect callback URLs",
+   "Scopes"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the OAuth2 application",
+    "detail": "Linear recommends a separate workspace because each admin user will have access."
+   },
+   {
+    "who": "agent",
+    "title": "Request scopes",
+    "detail": "read is the default; write is broad, so prefer narrower scopes such as comment creation."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "The read scope is always present."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Create the OAuth application"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "OAuth 2.0 authentication",
+    "url": "https://linear.app/developers/oauth-2-0-authentication"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "figma",
+  "name": "Figma",
+  "category": "Design",
+  "website": "https://www.figma.com/developers/apps",
+  "difficulty": 2,
+  "difficulty_reason": "Create an OAuth app and declare scopes. Plan tokens exist for org automation.",
+  "time": {
+   "setup": "About 30 minutes",
+   "approval_wait": "Not stated",
+   "basis": "Figma REST API authentication page"
+  },
+  "summary": "Figma recommends an OAuth app for requests on behalf of users. Plan access tokens are separate and only on Organization and Enterprise plans.",
+  "requirements": [
+   "Figma account",
+   "Scopes"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the OAuth app",
+    "detail": "Declare scopes you want to permit."
+   },
+   {
+    "who": "agent",
+    "title": "Use scoped tokens",
+    "detail": "Request only the scopes the app needs."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Plan access tokens are not tied to a user and are available for Organization and Enterprise plans."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Create the app"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Public-app review requirements were not in the lines read."
+  ],
+  "sources": [
+   {
+    "title": "Authentication",
+    "url": "https://developers.figma.com/docs/rest-api/authentication/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ }
+]
