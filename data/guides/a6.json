@@ -1,0 +1,622 @@
+[
+ {
+  "slug": "wikimedia",
+  "name": "Wikimedia (Wikipedia)",
+  "category": "Developer tools",
+  "website": "https://www.mediawiki.org/wiki/OAuth",
+  "difficulty": 2,
+  "difficulty_reason": "Owner-only consumers need no review; consumers for other users go through a review on the wiki.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Wikimedia OAuth for developers"
+  },
+  "summary": "Register an application, called a consumer, on the wiki. An owner-only consumer needs no review or authorization but only works for your own account; a consumer for other users goes through a review. Effective permissions are the intersection of the consumer's grants and the user's own permissions.",
+  "requirements": [
+   "A Wikimedia account",
+   "A registered consumer",
+   "Callback URL for public consumers"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the consumer",
+    "detail": "Give enough information for admins and users to judge trust."
+   },
+   {
+    "who": "human",
+    "title": "Choose owner-only or public",
+    "detail": "Owner-only skips review but only acts as you."
+   },
+   {
+    "who": "agent",
+    "title": "Run the OAuth flow",
+    "detail": "The callback URL is checked as an extra layer of security."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Actual permissions are the intersection of the consumer's grants and the user's permissions (Wikimedia docs).",
+   "Owner-only consumers do not need to be reviewed or authorized."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Wikimedia account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Review steps and timing for public consumers were not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "OAuth for developers",
+    "url": "https://www.mediawiki.org/wiki/OAuth/For_Developers"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "openstreetmap",
+  "name": "OpenStreetMap",
+  "category": "Developer tools",
+  "website": "https://www.openstreetmap.org/",
+  "difficulty": 1,
+  "difficulty_reason": "Self-serve app registration on your profile, no review described.",
+  "time": {
+   "setup": "About 30 minutes",
+   "approval_wait": "None stated",
+   "basis": "OpenStreetMap OAuth wiki"
+  },
+  "summary": "Register an OAuth 2 application on your account. Redirect URIs must use https unless they start with http://127.0.0.1, and the out-of-band URI urn:ietf:wg:oauth:2.0:oob is allowed. Scope names differ from the old OAuth 1.0a permissions: the allow_ prefix was dropped.",
+  "requirements": [
+   "OpenStreetMap account",
+   "Registered OAuth 2 application",
+   "Redirect URIs"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the application",
+    "detail": "List the allowed redirect URIs."
+   },
+   {
+    "who": "agent",
+    "title": "Pick the scopes",
+    "detail": "write_changeset_comments is included in write_api but can be requested alone; read_gpx covers private GPS traces."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Redirect URIs must be https unless they start with http://127.0.0.1 (OSM wiki).",
+   "OAuth 2 scope names drop the allow_ prefix used by OAuth 1.0a."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the OpenStreetMap account"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "OAuth",
+    "url": "https://wiki.openstreetmap.org/wiki/OAuth"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "tumblr",
+  "name": "Tumblr",
+  "category": "Social",
+  "website": "https://www.tumblr.com/docs/en/api/v2",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve app registration; tight daily rate limits.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Tumblr API v2 docs"
+  },
+  "summary": "Register an app to get OAuth credentials for the v2 API. The API is rate limited several ways and answers 429 when a consumer hits one: there is a global limit per consumer, and a user can publish at most 250 new posts, including reblogs, per day.",
+  "requirements": [
+   "Tumblr account",
+   "Registered app",
+   "Redirect URI"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the app",
+    "detail": "Done in the Tumblr app settings."
+   },
+   {
+    "who": "agent",
+    "title": "Plan for rate limits",
+    "detail": "Handle 429 responses and the per-day caps."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "A user can publish at most 250 new posts per day, including reblogs (Tumblr docs).",
+   "Daily limits are per calendar day on Tumblr's server clocks."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Tumblr account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "The exact global rate limit numbers were not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "API v2",
+    "url": "https://www.tumblr.com/docs/en/api/v2"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "unsplash",
+  "name": "Unsplash",
+  "category": "Media",
+  "website": "https://unsplash.com/developers",
+  "difficulty": 3,
+  "difficulty_reason": "Apps start in demo mode; production rate limits need an approved application.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Unsplash API documentation"
+  },
+  "summary": "Register as a developer and set up your application. New apps start in demo mode; when you are ready for production you follow the Apply for Production instructions, and if approved your rate limit is raised to the full amount.",
+  "requirements": [
+   "Unsplash developer account",
+   "Registered application",
+   "OAuth for user actions"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the application",
+    "detail": "Build against demo mode first."
+   },
+   {
+    "who": "human",
+    "title": "Apply for production",
+    "detail": "Submit the application for a higher rate limit once it follows the guidelines."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Production access requires an approved application; demo mode is the default (Unsplash docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Unsplash developer account",
+   "Submit the production application"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Review timing and the demo rate limit numbers were not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "API documentation",
+    "url": "https://unsplash.com/documentation"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "patreon",
+  "name": "Patreon",
+  "category": "Social",
+  "website": "https://www.patreon.com/portal/registration/register-clients",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve client registration; API v1 retires October 7, 2026.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Patreon developer docs"
+  },
+  "summary": "Register a client on the Clients and API Keys page and build the OAuth redirect flow. Public API v1 retires on October 7, 2026, so create a v2 client and migrate any v1 integration before that date.",
+  "requirements": [
+   "Patreon account",
+   "Registered v2 client",
+   "Redirect URI"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the client",
+    "detail": "Create it on the Clients and API Keys page."
+   },
+   {
+    "who": "agent",
+    "title": "Build the OAuth flow",
+    "detail": "Resolve the OAuth redirect against API v2."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Public API v1 stops working after October 7, 2026; migrate to API v2 and create a new v2 client (Patreon docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Patreon account"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "Developer documentation",
+    "url": "https://docs.patreon.com/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "sourcehut",
+  "name": "SourceHut",
+  "category": "Developer tools",
+  "website": "https://sourcehut.org/",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve OAuth client; only confidential clients are supported.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "SourceHut OAuth documentation"
+  },
+  "summary": "Register an OAuth client on meta.sr.ht. Only confidential clients are supported: public clients are not allowed, which matters for native applications. Scopes are formatted as service/scope:access, such as a service plus SSH_KEYS with an access kind.",
+  "requirements": [
+   "SourceHut account",
+   "Registered OAuth client",
+   "A server that can hold the secret"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the client",
+    "detail": "Done in meta.sr.ht."
+   },
+   {
+    "who": "agent",
+    "title": "Format scopes correctly",
+    "detail": "Use the service/scope:access format per the docs."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Only confidential clients are supported; public clients are not allowed (SourceHut docs).",
+   "Scope strings use the format service/scope:access kind."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the SourceHut account"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "OAuth documentation",
+    "url": "https://man.sr.ht/meta.sr.ht/oauth.md"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "meetup",
+  "name": "Meetup",
+  "category": "Social",
+  "website": "https://www.meetup.com/api/authentication/",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve OAuth client; strict redirect URL matching rules.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Meetup authentication docs"
+  },
+  "summary": "Register a new OAuth client or add a redirect_uri to an existing one. On authorization, the redirect URL's host and port must exactly match the registered callback URL, and the path must be a subdirectory of it. Members authorize at secure.meetup.com/oauth2/authorize.",
+  "requirements": [
+   "Meetup account",
+   "Registered OAuth client",
+   "Callback URL"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the OAuth client",
+    "detail": "Set the callback URL; edit an existing client to add redirect URIs."
+   },
+   {
+    "who": "agent",
+    "title": "Build the authorize redirect",
+    "detail": "Send members to secure.meetup.com/oauth2/authorize with response_type=code."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "The redirect URL's host and port must exactly match the callback URL, and its path must be a subdirectory of the callback URL (Meetup docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Meetup account"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "Authentication",
+    "url": "https://www.meetup.com/api/authentication/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "drip",
+  "name": "Drip",
+  "category": "Marketing",
+  "website": "https://developer.drip.com/",
+  "difficulty": 2,
+  "difficulty_reason": "Private integrations use an API token; public integrations must use OAuth.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Drip API documentation"
+  },
+  "summary": "Private integrations can use your personal API token as the Basic Auth username. Public integrations, where your customers authorize their own Drip accounts, must use OAuth 2: register your application with Drip to receive a client id and secret, and enter a valid callback URL before the application can be activated.",
+  "requirements": [
+   "Drip account",
+   "Registered application",
+   "Callback URL"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the application",
+    "detail": "Drip supplies the client id and secret."
+   },
+   {
+    "who": "agent",
+    "title": "Run the OAuth flow",
+    "detail": "Pass the user's OAuth token as the access_token."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "A valid callback URL must be entered before the application can be activated (Drip docs).",
+   "API tokens are for private integrations only; public integrations must use OAuth."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Drip account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "How the application registration is submitted and reviewed was not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "API documentation",
+    "url": "https://developer.drip.com/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "campaignmonitor",
+  "name": "Campaign Monitor",
+  "category": "Marketing",
+  "website": "https://www.campaignmonitor.com/api/",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve app registration with a documented permission list.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Campaign Monitor getting started guide"
+  },
+  "summary": "Register an application, then run the web_server flow: the user approves, Campaign Monitor redirects back, and you exchange the code with grant_type authorization_code. Client-side apps use the user_agent type, and refresh tokens use the refresh_token grant.",
+  "requirements": [
+   "Campaign Monitor account",
+   "Registered application with client secret",
+   "Redirect URI"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the application",
+    "detail": "Get the client id and secret."
+   },
+   {
+    "who": "agent",
+    "title": "Choose web_server or user_agent",
+    "detail": "web_server for server apps, user_agent for client-side."
+   },
+   {
+    "who": "agent",
+    "title": "Refresh tokens",
+    "detail": "Use grant_type refresh_token."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Every OAuth application must specify the permissions it needs when requesting access tokens (Campaign Monitor docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Campaign Monitor account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Whether Campaign Monitor reviews apps before public use was not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Getting started",
+    "url": "https://www.campaignmonitor.com/api/getting-started/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ }
+]
