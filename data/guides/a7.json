@@ -1,0 +1,474 @@
+[
+ {
+  "slug": "twist",
+  "name": "Twist",
+  "category": "Communication",
+  "website": "https://developer.twist.com/",
+  "difficulty": 1,
+  "difficulty_reason": "Self-serve integration registration, no review described.",
+  "time": {
+   "setup": "About 30 minutes",
+   "approval_wait": "None stated",
+   "basis": "Twist API v3 docs"
+  },
+  "summary": "Public integrations must use OAuth 2. Register an integration, configure a valid OAuth redirect URL, and request scopes; an invalid scope returns a BAD_REQUEST error.",
+  "requirements": [
+   "Twist account",
+   "Registered integration",
+   "Valid OAuth redirect URL"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the integration",
+    "detail": "Configure the redirect URL."
+   },
+   {
+    "who": "agent",
+    "title": "Run the OAuth 2 flow",
+    "detail": "Request only valid scopes."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Public integrations must use OAuth 2 authentication (Twist docs).",
+   "An invalid scope returns a BAD_REQUEST error."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Twist account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Directory listing review was not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "API v3",
+    "url": "https://developer.twist.com/v3/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "mattermost",
+  "name": "Mattermost",
+  "category": "Communication",
+  "website": "https://developers.mattermost.com/",
+  "difficulty": 2,
+  "difficulty_reason": "OAuth apps are off by default; a System Admin must enable them.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Mattermost OAuth 2.0 docs"
+  },
+  "summary": "Register your application in Mattermost for a client ID and secret (public clients get only a client ID). OAuth 2.0 applications are off by default: a System Admin must enable them, and only System Admins can mark an app trusted.",
+  "requirements": [
+   "A Mattermost server",
+   "System Admin to enable OAuth 2.0 applications",
+   "Registered application"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Enable OAuth 2.0 applications",
+    "detail": "A System Admin does this in System Console."
+   },
+   {
+    "who": "agent",
+    "title": "Register and run the flow",
+    "detail": "Public clients use only a client ID."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "OAuth 2.0 applications are off by default (Mattermost docs).",
+   "Only System Admins can set applications as trusted."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Be or reach a System Admin on the server"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "OAuth 2.0",
+    "url": "https://developers.mattermost.com/integrate/apps/authentication/oauth2/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "snyk",
+  "name": "Snyk",
+  "category": "Developer tools",
+  "website": "https://docs.snyk.io/snyk-api/oauth2-api",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve client, PKCE mandatory with S256 only.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Snyk OAuth2 API docs"
+  },
+  "summary": "The authorization request needs a code_challenge, and S256 is the only supported method. redirect_uri must match one of the URIs set on the client application exactly. On success the user is redirected with an authorization code.",
+  "requirements": [
+   "Snyk account",
+   "Client application with redirect URIs",
+   "PKCE implementation"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the client application",
+    "detail": "Set redirect URIs."
+   },
+   {
+    "who": "agent",
+    "title": "Run PKCE with S256",
+    "detail": "Plain challenge is not supported."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Only the S256 code challenge method is supported (Snyk docs).",
+   "redirect_uri must match a configured URI exactly."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Snyk organization"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "OAuth2 API",
+    "url": "https://docs.snyk.io/snyk-api/oauth2-api"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "openrouter",
+  "name": "OpenRouter",
+  "category": "Developer tools",
+  "website": "https://openrouter.ai/docs/use-cases/oauth-pkce",
+  "difficulty": 1,
+  "difficulty_reason": "No registration: PKCE flow returns a user API key.",
+  "time": {
+   "setup": "About 20 minutes",
+   "approval_wait": "None stated",
+   "basis": "OpenRouter OAuth PKCE docs"
+  },
+  "summary": "Send users to openrouter.ai/auth with a callback_url and a PKCE code_challenge (S256). PKCE is mandatory because the code can be exchanged for an API key on the user's account. Generate a new code_verifier for every request and never put it in a URL.",
+  "requirements": [
+   "OpenRouter account for the user",
+   "callback_url",
+   "PKCE implementation"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "agent",
+    "title": "Build the PKCE flow",
+    "detail": "Derive code_challenge, send the user to /auth."
+   },
+   {
+    "who": "agent",
+    "title": "Exchange the code",
+    "detail": "The result is an API key on the user's account."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "PKCE is mandatory: without it anyone holding the code could take the key (OpenRouter docs).",
+   "Generate a new code_verifier for every authorization request."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "The end user logs in and authorizes"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "OAuth PKCE",
+    "url": "https://openrouter.ai/docs/use-cases/oauth-pkce"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "evernote",
+  "name": "Evernote",
+  "category": "Productivity",
+  "website": "https://dev.evernote.com/",
+  "difficulty": 3,
+  "difficulty_reason": "OAuth 1.0a style flow needing an API key from Evernote.",
+  "time": {
+   "setup": "Not stated",
+   "approval_wait": "Not stated",
+   "basis": "Evernote authentication docs"
+  },
+  "summary": "Authentication uses a temporary token request with oauth_consumer_key, nonce and signature, and a callback URL (localhost is fine for development). The user must approve access on the evernote.com domain.",
+  "requirements": [
+   "Evernote API key",
+   "Callback URL",
+   "Request signing"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Obtain an API key",
+    "detail": "Evernote issues the key."
+   },
+   {
+    "who": "agent",
+    "title": "Implement the signed temporary-token flow",
+    "detail": "Redirect the user to evernote.com to approve."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "The user must approve access from the Evernote domain, www.evernote.com (Evernote docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Evernote developer account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "How API keys are obtained and any production activation were not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Authentication",
+    "url": "https://dev.evernote.com/doc/articles/authentication.php"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "low"
+  }
+ },
+ {
+  "slug": "mixcloud",
+  "name": "Mixcloud",
+  "category": "Media",
+  "website": "https://www.mixcloud.com/developers/",
+  "difficulty": 1,
+  "difficulty_reason": "Self-serve app registration.",
+  "time": {
+   "setup": "About 30 minutes",
+   "approval_wait": "None stated",
+   "basis": "Mixcloud developer docs"
+  },
+  "summary": "redirect_uri must be one of the URIs you register and is compared as an exact string. Web apps use an https URL, native apps use their own scheme plus PKCE, and local servers use http://127.0.0.1 or [::1] on any port (use the IP, not localhost).",
+  "requirements": [
+   "Mixcloud account",
+   "Registered app",
+   "Registered redirect URIs"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the app",
+    "detail": "Add redirect URIs in developer tools."
+   },
+   {
+    "who": "agent",
+    "title": "Run the flow",
+    "detail": "Native apps must use PKCE."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Redirect URIs are compared as exact strings, case and percent-encoding included (Mixcloud docs).",
+   "Use 127.0.0.1 or [::1], not localhost."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Mixcloud account"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "Developers",
+    "url": "https://www.mixcloud.com/developers/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "digitalocean",
+  "name": "DigitalOcean",
+  "category": "Developer tools",
+  "website": "https://docs.digitalocean.com/reference/api/oauth/",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve apps, confidential or public, with dynamic client registration.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "DigitalOcean OAuth docs"
+  },
+  "summary": "Register a confidential app for a client ID and secret, or a public client with no secret that must use PKCE (native, CLI and MCP clients). Public clients can also register dynamically. The callback URL must match one provided at registration.",
+  "requirements": [
+   "DigitalOcean account",
+   "Registered application",
+   "Callback URL"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the application",
+    "detail": "Choose confidential or public."
+   },
+   {
+    "who": "agent",
+    "title": "Run the code flow",
+    "detail": "Public clients require a PKCE code challenge."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "PKCE code challenge is required for public clients (DigitalOcean docs).",
+   "Callback URL must match one given at registration."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the DigitalOcean account"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "OAuth API",
+    "url": "https://docs.digitalocean.com/reference/api/oauth/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ }
+]

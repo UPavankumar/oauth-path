@@ -6,7 +6,7 @@ Built for the Composio APM-Integrations take-home.
 
 ## What it does
 
-- **Library**: pre-written guides, each with difficulty (1 to 5), setup effort, approval wait, requirements, step-by-step with who does each step (agent or you), gotchas, a list of sources and a "how this was checked" note.
+- **Library**: 78 pre-written guides, each with difficulty (1 to 5), setup effort, approval wait, requirements, step-by-step with who does each step (agent or you), gotchas, a list of sources and a "how this was checked" note.
 - **Live generation**: type any app name or website. The server searches for developer docs, fetches and reads the pages, and asks a Groq-hosted model (`openai/gpt-oss-120b`) to write a guide using only that text. The guide travels inside its share link, so nothing is stored.
 - **Shareable**: every guide has a copyable link. Live guides are encoded in the URL fragment.
 
@@ -44,6 +44,7 @@ scripts/             build, dev server, link checker, test helper
 ## Limitations
 
 - Guides describe the documented path. No production OAuth app was registered per provider and no approval wait was measured.
+- Two cited pages (eBay, Campaign Monitor) return 403 to the automated link checker; they were read through a text proxy when written. The live generator cannot read pages that block fetching (for example Typeform and Pipedrive docs) and says so instead of guessing.
 - Provider docs change. Each guide shows the date it was checked. Re-check before relying on a number.
 - Live generation depends on the docs being fetchable. Pages that need JavaScript are read through a public reader (`r.jina.ai`) as a fallback, and some sites still cannot be read. In that case the endpoint says so instead of guessing.
 - Search uses a public search page, which can rate limit or change.
