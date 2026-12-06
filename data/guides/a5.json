@@ -1,0 +1,980 @@
+[
+ {
+  "slug": "azure-devops",
+  "name": "Azure DevOps",
+  "category": "Developer tools",
+  "website": "https://learn.microsoft.com/azure/devops/integrate/",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve app registration, but the legacy Azure DevOps OAuth is being retired.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Microsoft Azure DevOps OAuth guide"
+  },
+  "summary": "Microsoft's own guide says to plan a migration to Microsoft Entra ID OAuth before 2026, so a new app should weigh that before building on the legacy Azure DevOps OAuth. Request only the scopes you need: some scopes include others, for example vso.code_manage includes vso.code_write.",
+  "requirements": [
+   "Microsoft account and app registration",
+   "Redirect URL",
+   "The vso.* scopes your app needs"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the app",
+    "detail": "Done in the Azure DevOps app registration."
+   },
+   {
+    "who": "agent",
+    "title": "Plan the scope list",
+    "detail": "Apply least privilege; inherited scopes may already cover what you need."
+   },
+   {
+    "who": "agent",
+    "title": "Decide on Entra ID OAuth",
+    "detail": "Microsoft's guide says to plan migration before 2026."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Microsoft tells developers to plan migration to Microsoft Entra ID OAuth before 2026 (Microsoft docs).",
+   "Some scopes include others: vso.code_manage includes vso.code_write."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Microsoft account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "The exact retirement date of legacy Azure DevOps OAuth was not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "OAuth for Azure DevOps",
+    "url": "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/oauth"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "etsy",
+  "name": "Etsy",
+  "category": "Commerce",
+  "website": "https://developers.etsy.com/",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve developer key, and OAuth needs PKCE on every exchange.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Etsy authentication docs"
+  },
+  "summary": "You need two credentials: an API key for app authentication and an OAuth 2.0 token for endpoints touching private data or writes. The code grant needs a PKCE verifier/challenge pair and an https callback URL.",
+  "requirements": [
+   "Etsy developer account and API key",
+   "https callback URL",
+   "PKCE support"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the app",
+    "detail": "Get the API key in the developer dashboard."
+   },
+   {
+    "who": "agent",
+    "title": "Run the code grant with PKCE",
+    "detail": "Send the code challenge, then exchange the code with the verifier."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "The callback URL must implement TLS and use https (Etsy docs).",
+   "A PKCE code verifier and challenge pair is required in the token and authorization requests."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Etsy developer account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Whether Etsy reviews apps before broad use was not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Authentication essentials",
+    "url": "https://developers.etsy.com/documentation/essentials/authentication"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "wordpress-com",
+  "name": "WordPress.com",
+  "category": "Productivity",
+  "website": "https://developer.wordpress.com/",
+  "difficulty": 1,
+  "difficulty_reason": "Self-serve app registration, no review described.",
+  "time": {
+   "setup": "About 30 minutes",
+   "approval_wait": "None stated",
+   "basis": "WordPress.com OAuth2 docs"
+  },
+  "summary": "Register an app to call the REST API on WordPress.com and Jetpack-connected sites. The flow runs under https://public-api.wordpress.com/oauth2/ and the redirect_uri must match the registered one.",
+  "requirements": [
+   "WordPress.com account",
+   "Registered app",
+   "Redirect URI"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the app",
+    "detail": "Set the redirect URI."
+   },
+   {
+    "who": "agent",
+    "title": "Build the authorize URL",
+    "detail": "Send the user to the oauth2/authorize endpoint; the endpoint validates your app credentials."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "redirect_uri must match the registered redirect URI (WordPress.com docs).",
+   "Works for WordPress.com sites and Jetpack-connected self-hosted sites."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the WordPress.com account"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "OAuth2",
+    "url": "https://developer.wordpress.com/docs/oauth2/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "product-hunt",
+  "name": "Product Hunt",
+  "category": "Social",
+  "website": "https://api.producthunt.com/v2/docs",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve developer token and app, GraphQL API.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Product Hunt API v2 docs"
+  },
+  "summary": "Register an app, send the user to authorize, and trade the access grant code from the redirect for a token. Three scope types: public for public information, private to act for the user on reads like goals, and write.",
+  "requirements": [
+   "Product Hunt account and app",
+   "Redirect URI",
+   "Scopes: public, private or write"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the app in the developer dashboard",
+    "detail": "Get the client credentials."
+   },
+   {
+    "who": "agent",
+    "title": "Exchange the access grant code",
+    "detail": "Use the code from the redirect to request the access token."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Scope choice matters: public reads public data, private acts for the user, write is separate (Product Hunt docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Product Hunt account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Availability of API access for new apps was not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "API v2 docs",
+    "url": "https://api.producthunt.com/v2/docs"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "ynab",
+  "name": "YNAB",
+  "category": "Accounting",
+  "website": "https://api.ynab.com/",
+  "difficulty": 3,
+  "difficulty_reason": "Self-serve app, but it starts in Restricted Mode until YNAB reviews a removal request.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "YNAB API docs"
+  },
+  "summary": "Register an OAuth application and build the code flow. New apps start in Restricted Mode; to have it removed you request a review via YNAB's form, and the app must abide by the API Terms of Service and the OAuth Application Requirements.",
+  "requirements": [
+   "YNAB account",
+   "Registered OAuth application",
+   "Redirect URI"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the OAuth application",
+    "detail": "Done in YNAB's developer settings."
+   },
+   {
+    "who": "agent",
+    "title": "Build the code or implicit flow",
+    "detail": "Use the implicit grant when the client secret cannot be kept private."
+   },
+   {
+    "who": "human",
+    "title": "Request Restricted Mode removal",
+    "detail": "Submit YNAB's review form when ready for other users."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "New OAuth applications start in Restricted Mode (YNAB docs).",
+   "The API Terms of Service forbid applications that copy or duplicate YNAB products or services."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the YNAB account",
+   "Submit the Restricted Mode removal request"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "What Restricted Mode limits concretely, and review timing, were not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "YNAB API",
+    "url": "https://api.ynab.com/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "freeagent",
+  "name": "FreeAgent",
+  "category": "Accounting",
+  "website": "https://dev.freeagent.com/",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve app registration with a separate sandbox.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "FreeAgent OAuth docs"
+  },
+  "summary": "Register an app to get credentials, then run the code flow: FreeAgent redirects the user back to your registered Redirect URI with an authorization token if access was approved. Switch the server in the examples to use the sandbox API.",
+  "requirements": [
+   "FreeAgent developer account and app",
+   "Registered Redirect URI",
+   "Client ID and secret"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the app",
+    "detail": "Provide the Redirect URI."
+   },
+   {
+    "who": "agent",
+    "title": "Run the code flow",
+    "detail": "Approve, receive the authorization token at the Redirect URI, exchange it."
+   },
+   {
+    "who": "agent",
+    "title": "Test against the sandbox",
+    "detail": "Change the server in the examples to the sandbox host."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "A separate sandbox API is available by changing the server (FreeAgent docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the FreeAgent account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Whether FreeAgent reviews apps for public distribution was not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "OAuth",
+    "url": "https://dev.freeagent.com/docs/oauth"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "zoho",
+  "name": "Zoho",
+  "category": "CRM",
+  "website": "https://www.zoho.com/accounts/protocol/oauth.html",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve client registration in the API console.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Zoho OAuth protocol docs"
+  },
+  "summary": "Register a client in Zoho's API console. How you get the access token depends on the app type: server-based apps use the authorization code grant, and access is limited to the scopes in the request.",
+  "requirements": [
+   "Zoho account",
+   "Registered client of the right type",
+   "Scopes"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the client",
+    "detail": "Pick the app type that matches your architecture."
+   },
+   {
+    "who": "agent",
+    "title": "Run the grant for that type",
+    "detail": "Server-based apps use the authorization code grant."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "The way you get an access token depends on the type of app you register (Zoho docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Zoho account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Regional data-center differences were not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "OAuth protocol overview",
+    "url": "https://www.zoho.com/accounts/protocol/oauth.html"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "pagerduty",
+  "name": "PagerDuty",
+  "category": "Developer tools",
+  "website": "https://developer.pagerduty.com/",
+  "difficulty": 2,
+  "difficulty_reason": "Two OAuth flavors; Scoped OAuth is the documented preference.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "PagerDuty OAuth functionality docs"
+  },
+  "summary": "PagerDuty offers Classic User OAuth and Scoped OAuth. Scoped OAuth is the preferred choice for third-party integrations and long-lived applications: it scopes access per resource type and can mint an app token through the client credentials grant.",
+  "requirements": [
+   "PagerDuty account",
+   "Registered PagerDuty App with OAuth",
+   "Redirect URI"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the PagerDuty App",
+    "detail": "Choose Scoped OAuth."
+   },
+   {
+    "who": "agent",
+    "title": "Pick Classic or Scoped",
+    "detail": "Classic access is the intersection of app scopes and the user's own permissions."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Classic User OAuth access is the intersection of the app's scopes and the authorizing user's permissions (PagerDuty docs).",
+   "Scoped OAuth can act as the app itself via the client credentials grant."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the PagerDuty account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Steps to publish an app to other accounts were only partly covered in the page read."
+  ],
+  "sources": [
+   {
+    "title": "OAuth functionality",
+    "url": "https://developer.pagerduty.com/docs/ZG9jOjExMDI5NTY4-o-auth-functionality"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "gitea",
+  "name": "Gitea",
+  "category": "Developer tools",
+  "website": "https://about.gitea.com/",
+  "difficulty": 1,
+  "difficulty_reason": "Each Gitea instance is its own OAuth2 provider; no central review.",
+  "time": {
+   "setup": "About 30 minutes",
+   "approval_wait": "None stated",
+   "basis": "Gitea OAuth2 provider docs"
+  },
+  "summary": "Every Gitea instance acts as its own OAuth2 provider. An application is created by an individual user, an organization admin, or an instance admin, with a redirect URL, client ID, secret and a confidential-client setting.",
+  "requirements": [
+   "An account on the Gitea instance",
+   "An OAuth2 application in settings",
+   "Redirect URL"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the OAuth2 application",
+    "detail": "In user, organization or admin settings."
+   },
+   {
+    "who": "agent",
+    "title": "Run the code flow",
+    "detail": "The instance verifies every authorization request against the registered application."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Gitea verifies every authorization request against the related OAuth2 application (Gitea docs).",
+   "Confidential client status is configurable per application."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the account on the instance"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "OAuth2 provider",
+    "url": "https://docs.gitea.com/development/oauth2-provider"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "huggingface",
+  "name": "Hugging Face",
+  "category": "Developer tools",
+  "website": "https://huggingface.co/",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve OAuth app; organization-owned apps need a paid plan.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Hugging Face OAuth docs"
+  },
+  "summary": "Create an OAuth app in your settings. Apps can work as public apps with only a client ID (device code or authorization code flow with PKCE); deleting the client secret makes an app public. Organization-owned apps are a Team and Enterprise plan feature.",
+  "requirements": [
+   "Hugging Face account",
+   "Registered OAuth app",
+   "Redirect URIs"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the OAuth app",
+    "detail": "Set the redirect URIs."
+   },
+   {
+    "who": "agent",
+    "title": "Choose confidential or public",
+    "detail": "Public apps authenticate with only the client ID, using PKCE or the device code flow."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "The redirect_uri must exactly match one of the registered redirect URIs (Hugging Face docs).",
+   "Organization-owned apps require a Team or Enterprise plan."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Hugging Face account"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "OAuth",
+    "url": "https://huggingface.co/docs/hub/oauth"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "myanimelist",
+  "name": "MyAnimeList",
+  "category": "Media",
+  "website": "https://myanimelist.net/apiconfig/",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve client registration; PKCE is the core of the flow.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "MyAnimeList authorization reference"
+  },
+  "summary": "Register a client, then authorize with PKCE per RFC 7636: a unique code verifier for every authorization request, and a redirect URI that exactly matches a pre-registered one (omittable if you registered only one).",
+  "requirements": [
+   "MyAnimeList account",
+   "Registered client",
+   "Redirect URI and PKCE support"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the client",
+    "detail": "Set the redirection URI."
+   },
+   {
+    "who": "agent",
+    "title": "Run the PKCE flow",
+    "detail": "Generate a fresh code verifier and challenge for every authorization request."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "A unique code verifier must be generated for every authorization request (MyAnimeList docs).",
+   "A passed redirect URI must exactly match a pre-registered URI."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the MyAnimeList account"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "Authorization reference",
+    "url": "https://myanimelist.net/apiconfig/references/authorization"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ },
+ {
+  "slug": "ebay",
+  "name": "eBay",
+  "category": "Commerce",
+  "website": "https://developer.ebay.com/",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve Developers Program keysets; the RuName replaces the usual redirect URL.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "eBay OAuth authorization code grant docs"
+  },
+  "summary": "Join the Developers Program and generate application keys for Sandbox and Production. Each keyset has a RuName, which you use in place of a redirect URL when requesting user tokens. Scopes are assigned per keyset and can differ between the two environments.",
+  "requirements": [
+   "eBay Developers Program account",
+   "Sandbox and Production keysets",
+   "The scopes assigned to each keyset"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Join the program and create keysets",
+    "detail": "One for Sandbox, one for Production."
+   },
+   {
+    "who": "agent",
+    "title": "Request user tokens with the RuName",
+    "detail": "Match the scope string to the environment you target."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "eBay uses a RuName value in place of a redirect URL for user token requests (eBay docs).",
+   "Sandbox and Production keysets can support different scopes."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the eBay developer account"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Whether eBay reviews apps before production use was not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "Authorization code grant",
+    "url": "https://developer.ebay.com/api-docs/static/oauth-authorization-code-grant.html"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "webflow",
+  "name": "Webflow",
+  "category": "Design",
+  "website": "https://developers.webflow.com/",
+  "difficulty": 3,
+  "difficulty_reason": "Self-serve app in workspace settings; marketplace listing goes through submission.",
+  "time": {
+   "setup": "About 2 hours",
+   "approval_wait": "Not stated",
+   "basis": "Webflow OAuth app reference"
+  },
+  "summary": "Create the app under Apps and Integrations, App Development in workspace settings. At authorization time Webflow fails the request if the install URL asks for scopes beyond those configured in the app settings. Marketplace distribution needs the install link supplied with your submission.",
+  "requirements": [
+   "Webflow workspace",
+   "OAuth app in App Development",
+   "Scopes configured in app settings"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Create the app in workspace settings",
+    "detail": "Configure the scopes it may request."
+   },
+   {
+    "who": "agent",
+    "title": "Build the install and token exchange",
+    "detail": "Verify the state parameter on return."
+   },
+   {
+    "who": "human",
+    "title": "Submit to the App Marketplace",
+    "detail": "Supply the install link with the application."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Authorization fails if the URL requests scopes beyond the app settings (Webflow docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Webflow workspace",
+   "Handle the marketplace submission"
+  ],
+  "if_blocked": [],
+  "unknowns": [
+   "Marketplace review steps and timing were not in the page read."
+  ],
+  "sources": [
+   {
+    "title": "OAuth apps",
+    "url": "https://developers.webflow.com/data/reference/oauth-app"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "slug": "fitbit",
+  "name": "Fitbit",
+  "category": "Fitness",
+  "website": "https://dev.fitbit.com/",
+  "difficulty": 2,
+  "difficulty_reason": "Self-serve app; Fitbit recommends the code flow with PKCE.",
+  "time": {
+   "setup": "About 1 hour",
+   "approval_wait": "Not stated",
+   "basis": "Fitbit authorization guide"
+  },
+  "summary": "Register an app and use the Authorization Code Grant Flow with PKCE: a random code verifier of 43 to 128 characters and a base64url-encoded SHA-256 challenge with padding omitted. Mobile apps must use custom tabs or SFSafariViewController, not webviews.",
+  "requirements": [
+   "Fitbit account and registered app",
+   "Redirect URI",
+   "PKCE implementation"
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Plan the integration",
+    "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+   },
+   {
+    "who": "human",
+    "title": "Register the app",
+    "detail": "Done on dev.fitbit.com."
+   },
+   {
+    "who": "agent",
+    "title": "Implement PKCE correctly",
+    "detail": "43-128 character verifier; base64url SHA-256 challenge without padding."
+   },
+   {
+    "who": "agent",
+    "title": "Use system browser on mobile",
+    "detail": "Custom tabs on Android or SFSafariViewController on iOS, so the user sees the real Fitbit site."
+   },
+   {
+    "who": "agent",
+    "title": "Test the flow end to end",
+    "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+   }
+  ],
+  "gotchas": [
+   "Mobile apps must not use webviews for authorization: use custom tabs or SFSafariViewController (Fitbit docs)."
+  ],
+  "agent_can": [
+   "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+   "Write and test the authorization-code and token-refresh code",
+   "Store the client ID and secret as environment secrets once you provide them",
+   "Draft any review or verification submission text for you to check"
+  ],
+  "human_must": [
+   "Own the Fitbit account"
+  ],
+  "if_blocked": [],
+  "unknowns": [],
+  "sources": [
+   {
+    "title": "Authorization guide",
+    "url": "https://dev.fitbit.com/build/reference/web-api/developer-guide/authorization/"
+   }
+  ],
+  "verified": {
+   "date": "2026-12-06",
+   "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+   "confidence": "high"
+  }
+ }
+]
