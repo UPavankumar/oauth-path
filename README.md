@@ -2,6 +2,9 @@
 
 Setup and approval guides for provider OAuth apps. Look up an app, get a guide you can use and share, and know what to do next.
 
+**Live:** https://oauth-path-wine.vercel.app  
+**Repo:** https://github.com/UPavankumar/oauth-path
+
 Built for the Composio APM-Integrations take-home.
 
 ## What it does
