@@ -1,0 +1,135 @@
+[
+  {
+    "slug": "webex",
+    "name": "Webex (Cisco)",
+    "category": "Communication",
+    "website": "https://developer.webex.com/",
+    "difficulty": 1,
+    "difficulty_reason": "Self-serve integration, no review described.",
+    "time": {
+      "setup": "About 30 minutes",
+      "approval_wait": "None stated",
+      "basis": "Webex Login with Webex docs"
+    },
+    "summary": "Create an integration and direct the user to the authorization endpoint with response_type=code, client_id, scope, state and redirect_uri. The user signs in and the server appends the code to the redirect URI fragment. Device Grant flow covers TVs but not OpenID Connect scopes.",
+    "requirements": [
+      "Webex developer account",
+      "Integration",
+      "Redirect URI"
+    ],
+    "steps": [
+      {
+        "who": "agent",
+        "title": "Plan the integration",
+        "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+      },
+      {
+        "who": "human",
+        "title": "Create the integration",
+        "detail": "Scopes are optional for Login with Webex."
+      },
+      {
+        "who": "agent",
+        "title": "Run the code flow",
+        "detail": "Exchange the code for tokens."
+      },
+      {
+        "who": "agent",
+        "title": "Test the flow end to end",
+        "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+      }
+    ],
+    "gotchas": [
+      "Device Grant flow does not support OpenID Connect scopes (Webex docs)."
+    ],
+    "agent_can": [
+      "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+      "Write and test the authorization-code and token-refresh code",
+      "Store the client ID and secret as environment secrets once you provide them",
+      "Draft any review or verification submission text for you to check"
+    ],
+    "human_must": [
+      "Own the Webex account"
+    ],
+    "if_blocked": [],
+    "unknowns": [],
+    "sources": [
+      {
+        "title": "Login with Webex",
+        "url": "https://developer.webex.com/docs/login-with-webex"
+      }
+    ],
+    "verified": {
+      "date": "2026-12-06",
+      "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+      "confidence": "high"
+    }
+  },
+  {
+    "slug": "amazon",
+    "name": "Login with Amazon",
+    "category": "Commerce",
+    "website": "https://developer.amazon.com/loginwithamazon/console/site/lwa/overview.html",
+    "difficulty": 2,
+    "difficulty_reason": "Self-serve app; PKCE required for browser-based apps.",
+    "time": {
+      "setup": "About 1 hour",
+      "approval_wait": "Not stated",
+      "basis": "Login with Amazon authorization code grant docs"
+    },
+    "summary": "Direct the browser to the Amazon authorization URI. scope must be profile, profile:user_id, postal_code or a combination. PKCE is required for browser-based apps and recommended everywhere, S256 recommended.",
+    "requirements": [
+      "Amazon developer account",
+      "Login with Amazon app",
+      "Redirect URI"
+    ],
+    "steps": [
+      {
+        "who": "agent",
+        "title": "Plan the integration",
+        "detail": "Read the docs below and list the scopes you really need, the redirect URLs for each environment, and the data you will store."
+      },
+      {
+        "who": "human",
+        "title": "Create the app in the developer console",
+        "detail": "Get client ID and secret."
+      },
+      {
+        "who": "agent",
+        "title": "Run the code flow with PKCE",
+        "detail": "Browsers cannot store client_secret safely."
+      },
+      {
+        "who": "agent",
+        "title": "Test the flow end to end",
+        "detail": "After you hand over the client ID and secret, an agent can store them as secrets, run the authorization and token exchange, and report any redirect or scope errors."
+      }
+    ],
+    "gotchas": [
+      "PKCE is required for browser-based apps (Amazon docs).",
+      "scope must be one of the profile scopes listed."
+    ],
+    "agent_can": [
+      "Read the provider docs and draft the scope list, redirect URLs and consent-screen text",
+      "Write and test the authorization-code and token-refresh code",
+      "Store the client ID and secret as environment secrets once you provide them",
+      "Draft any review or verification submission text for you to check"
+    ],
+    "human_must": [
+      "Own the Amazon developer account"
+    ],
+    "if_blocked": [],
+    "unknowns": [],
+    "sources": [
+      {
+        "title": "Authorization code grant",
+        "url": "https://developer.amazon.com/docs/login-with-amazon/authorization-code-grant.html"
+      }
+    ],
+    "verified": {
+      "date": "2026-12-06",
+      "method": "Written from the cited provider documentation, fetched and read on 2026-12-06. Setup was not attempted against the provider. Review times appear only where a cited page states them.",
+      "confidence": "high"
+    }
+  }
+]
