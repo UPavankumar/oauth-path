@@ -9,7 +9,7 @@ Built for the Composio APM-Integrations take-home.
 
 ## What it does
 
-- **Library**: 78 pre-written guides, each with difficulty (1 to 5), setup effort, approval wait, requirements, step-by-step with who does each step (agent or you), gotchas, a list of sources and a "how this was checked" note.
+- **Library**: Pre-written guides (see the count on the home page), each with difficulty (1 to 5), setup effort, approval wait, requirements, step-by-step with who does each step (agent or you), gotchas, a list of sources and a "how this was checked" note.
 - **Live generation**: type any app name or website. The server searches for developer docs, fetches and reads the pages, and asks a Groq-hosted model (`openai/gpt-oss-120b`) to write a guide using only that text. The guide travels inside its share link, so nothing is stored.
 - **Shareable**: every guide has a copyable link. Live guides are encoded in the URL fragment.
 

@@ -1,5 +1,5 @@
 // POST /api/generate  { app: "Notion" | "https://notion.so" }
-// Pipeline: find docs (web search) -> fetch pages -> Groq LLaMA writes a guide using ONLY the fetched text.
+// Pipeline: find docs (web search) -> fetch pages -> Groq gpt-oss-120b writes a guide using ONLY the fetched text.
 // Anything the sources do not support must come back as "unknown". No data is stored.
 
 const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
@@ -110,7 +110,8 @@ export default async function handler(req, res) {
       }
     }
     const second = (await Promise.all(hop.slice(0, 6).map((u) => load(u, true)))).filter(Boolean);
-    const pages = [...first, ...second].filter((p) => p.score >= 2).sort((a, b) => b.score - a.score).slice(0, 4).map((p) => ({ url: p.url, text: p.text.slice(0, 5500) }));
+    const brand = (/\./.test(q) ? q.replace(/^www\./, '').split('.')[0] : q.toLowerCase().split(/\s+/)[0]).toLowerCase();
+    const pages = [...first, ...second].filter((p) => p.score >= 2 && p.text.toLowerCase().includes(brand)).sort((a, b) => b.score - a.score).slice(0, 4).map((p) => ({ url: p.url, text: p.text.slice(0, 5500) }));
     steps.push(`fetched: ${pages.length} readable pages`);
     if (!pages.length) return res.status(422).json({ error: 'Could not read any documentation for that app. Try the provider\'s developer docs URL.', trace: steps });
 
