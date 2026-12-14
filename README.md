@@ -5,7 +5,7 @@ Setup and approval guides for provider OAuth apps. Look up an app, get a guide y
 **Live:** https://oauth-path-wine.vercel.app  
 **Repo:** https://github.com/UPavankumar/oauth-path
 
-Built for the Composio APM-Integrations take-home.
+A deep dive on OAuth setup friction across 78 providers: what each one asks for, how long approval takes, and which steps an agent can do versus which need a human.
 
 ## What it does
 
